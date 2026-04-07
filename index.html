@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Kara Antrenman</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#EEF2F7;color:#1E293B;font-size:13px}
+.hdr{background:linear-gradient(135deg,#0A1628,#0077B6);padding:12px 14px 8px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.hdr h1{color:#fff;font-size:15px;font-weight:800;margin-bottom:6px}
+.tabs{display:flex;gap:5px}
+.tab{flex:1;padding:7px 3px 5px;border-radius:10px;border:none;cursor:pointer;font-weight:800;font-size:10px;background:rgba(255,255,255,.15);color:rgba(255,255,255,.7);text-align:center;line-height:1.3}
+.tab.active{background:#fff;color:#0A1628}
+.eq-panel{background:#fff;border-bottom:1px solid #E2E8F0;padding:8px 10px}
+.eq-label{font-size:10px;color:#64748B;font-weight:700;text-transform:uppercase;margin-bottom:5px}
+.eq-chips{display:flex;gap:4px;flex-wrap:wrap}
+.chip{padding:4px 8px;border-radius:14px;border:1.5px solid #E2E8F0;font-size:10px;cursor:pointer;background:#fff;color:#64748B;font-weight:600;white-space:nowrap;-webkit-user-select:none;user-select:none}
+.chip.on{background:#0077B6;border-color:#0077B6;color:#fff}
+.ticker{margin:8px 10px 2px;border-radius:12px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#0A1628,#0077B6)}
+.ticker-n{color:#fff;font-size:22px;font-weight:900}
+.ticker-l{color:rgba(255,255,255,.6);font-size:9px;font-weight:600}
+.ticker-parts{display:flex;gap:4px;flex-wrap:wrap}
+.ticker-part{background:rgba(255,255,255,.15);color:rgba(255,255,255,.9);font-size:9px;font-weight:700;padding:2px 6px;border-radius:6px}
+.sec{margin:8px 10px 0;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,.07)}
+.sec-hdr{padding:9px 13px;display:flex;justify-content:space-between;align-items:center;border-left:4px solid #ccc}
+.sec-title{font-weight:800;font-size:13px}
+.sec-badge{color:#fff;border-radius:14px;padding:2px 9px;font-size:9px;font-weight:800}
+.sec-bar{padding:5px 8px;display:flex;gap:5px;align-items:center;border-bottom:1px solid #E2E8F0;flex-wrap:wrap}
+.btn{padding:4px 10px;border-radius:7px;border:none;cursor:pointer;font-size:10px;font-weight:700}
+.sel-info{font-size:10px;font-weight:700;margin-left:2px}
+.grid{padding:7px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.card{border-radius:12px;border:2px solid #E2E8F0;background:#fff;overflow:hidden;cursor:pointer;-webkit-user-select:none;user-select:none}
+.card.sel{border-color:#0077B6}
+.card.dim{opacity:.25;pointer-events:none}
+.card-top{padding:7px 8px 5px;display:flex;align-items:flex-start;justify-content:space-between;gap:4px}
+.card-name{font-weight:800;font-size:10.5px;line-height:1.3;flex:1}
+.card-check{width:18px;height:18px;border-radius:5px;border:1.5px solid #CBD5E1;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;color:#fff;background:transparent}
+.card-check.on{background:#0077B6;border-color:#0077B6}
+.card-illu{width:100%;height:80px;background:#F8FAFC;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.card-illu svg{width:100%;height:100%}
+.card-body{padding:5px 8px 6px}
+.card-imp{font-size:8.5px;color:#64748B;line-height:1.4;font-style:italic;margin-bottom:4px}
+.card-sets{display:inline-block;padding:2px 8px;border-radius:6px;font-size:9.5px;font-weight:800;color:#fff;margin-bottom:3px}
+.card-eq{font-size:8px;color:#94A3B8;margin-bottom:3px}
+.card-hint{font-size:9px;color:#94A3B8;margin-top:2px}
+.card-detail{padding:8px;border-top:1px solid #F1F5F9;background:#F8FAFC}
+.step{font-size:9.5px;line-height:1.55;margin-bottom:5px;padding-left:12px;position:relative}
+.step:before{content:"•";position:absolute;left:0;color:#0077B6;font-size:12px;line-height:1.2}
+.yt-btn{display:flex;align-items:center;justify-content:center;gap:5px;background:#FF0000;color:#fff;border-radius:8px;padding:7px;font-size:11px;font-weight:800;text-decoration:none;margin-top:6px}
+.close-btn{text-align:center;font-size:9px;color:#94A3B8;padding:4px;cursor:pointer;margin-top:4px}
+.quote{margin:10px 10px 20px;background:#1E293B;border-radius:12px;padding:12px 16px;text-align:center}
+.quote p{font-style:italic;color:rgba(255,255,255,.8);font-size:11px;line-height:1.65}
+.quote cite{font-size:9px;color:rgba(255,255,255,.4);font-weight:600;display:block;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="hdr" id="hdr">
+  <h1>🏊 Kara Antrenman Seçici</h1>
+  <div class="tabs" id="tabs"></div>
+</div>
+<div class="eq-panel">
+  <div class="eq-label">Mevcut Ekipmanlar</div>
+  <div class="eq-chips" id="eq-chips"></div>
+</div>
+<div class="ticker" id="ticker">
+  <div><div class="ticker-l">TOPLAM SÜRE</div><div class="ticker-n" id="ticker-n">0 dk</div></div>
+  <div class="ticker-parts" id="ticker-parts"></div>
+</div>
+<div id="main"></div>
+<div class="quote">
+  <p>"Şampiyon havuzda değil, havuzun dışında yapılan hazırlıkta doğar."</p>
+  <cite>— BOB BOWMAN</cite>
+</div>
+<script>
+var EX=[{"b":"FR","n":"Ankle Sit","s":["Dizlerinizin üzerine çökün ve ayak parmak uçlarınızın arkaya baktığından emin olun.","Yavaşça kalçanızı topuklarınızın üzerine bırakın.","Gövdenizi dik tutun ve ağırlığınızın ayak bileklerinizdeki bağları esnetmesine izin verin.","Esnemeyi artırmak için ellerinizi hafifçe dizlerinizin arkasına koyup geriye yaslanabilirsiniz."],"r":"Kademeli süre artırımı.","e":"Vücut ağırlığı","i":"Ayak bileği esnekliğini artırarak su itişini iyileştirir.","v":"https://www.youtube.com/shorts/P9fVNTUatdY"},{"b":"FR","n":"Back Extensions","s":["Hip extension sehpasına, üst minder kalça kemiğinizin hemen altında kalacak şekilde yerleşin.","Ellerinizi göğsünüzde çapraz yapın veya başınızın arkasına koyun.","Gövdenizi kontrollüce aşağı indirin; ardından kalça ve bel kaslarınızı sıkarak vücudunuz düz bir hat olana kadar kalkın.","Tepe noktasında kalçanızı 1-2 saniye sıkın."],"r":"Kontrollü tekrarlar.","e":"Bench veya makine.","i":"Arka zincir kaslarını (bel, kalça) güçlendirerek bacakları yukarıda tutar.","v":"https://www.youtube.com/shorts/KcgaJBP4uxQ"},{"b":"FR","n":"Physioball Leg Curl","s":["Sırt üstü yatın ve topuklarınızı bir pilates topunun üzerine yerleştirin.","Kalçanızı yerden kaldırarak vücudunuzu omuzdan topuğa kadar dümdüz bir köprü haline getirin.","Topuklarınızla topu kalçanıza doğru çekerken dizlerinizi bükün.","Hareket boyunca kalçanızın yere düşmesine izin vermeyin ve yavaşça başlangıç pozisyonuna dönün."],"r":"3 x 10 tekrar","e":"Pilates topu","i":"Hamstring ve kalça kaslarını güçlendirerek güçlü ayak vuruşu sağlar.","v":"https://www.youtube.com/shorts/c7N_ceC9dq4"},{"b":"FR","n":"Supine Flutter Kick","s":["Sırt üstü yatın, bacaklarınızı yerden 15 cm kadar kaldırın.","Yüzmedeki ayak vuruşu gibi, dizleri kırmadan küçük ve seri adımlarla aşağı-yukarı vuruş yapın.","Eller kalça altında olabilir; bakışlarınızı ayak parmak uçlarınıza odaklayarak üst karın kaslarınızı da kilitleyin.","Hareketin tamamen kalçadan gelmesini sağlayın."],"r":"3x30 sn maksimum hız","e":"Ekipmansız","i":"Yüksek hızda kalça ve hamstring dayanıklılığını artırır.","v":"https://www.youtube.com/shorts/bjJ4G3AgmJo"},{"b":"FR","n":"Bear Crawl","s":["Emekleme pozisyonuna geçin ve dizlerinizi yerden 2-3 cm havaya kaldırın.","Sağ el ve sol ayağınızla aynı anda ileri adım atın, ardından diğer çaprazla devam edin.","Sırtınızı bir masa gibi dümdüz tutun.","Bakışlarınızın ellerinizin hemen önünde kalmasını sağlayarak boynunuzu koruyun."],"r":"3x20 sn kontrollü","e":"Ekipmansız","i":"Gövde stabilitesi ve ekstremiteler arası koordinasyonu geliştirir.","v":"https://www.youtube.com/watch?v=tkxAtXQsiqY"},{"b":"FR","n":"Bear Plank","s":["Dört ayak pozisyonuna geçin (eller omuz, dizler kalça altında).","Karın kaslarınızı iyice sıkın ve dizlerinizi yerden hafifçe kaldırın.","Tüm vücudunuzu bu pozisyonda, hiç kımıldamadan belirtilen süre boyunca sabitleyin.","Bakışlarınızın iki elinizin arasında, boynunuzun uzun olduğundan emin olun."],"r":"3x20-30 sn statik","e":"Ekipmansız","i":"Karın kaslarını izole ederek omurga hizalanmasını geliştirir.","v":"https://www.youtube.com/shorts/D28VyIAK50w"},{"b":"FR","n":"Cord Squeeze","s":["Kollarınızı önünüzde omuz hizanızda tutun.","Kollarınızı kırmadan yanlara ve hafifçe geriye doğru çekerek kürek kemiklerinizi ortada birleştirin.","Göğsünüzü dışarı çıkarın ve sırtınızın üst kısmındaki kasılmaya odaklanın.","Kollarınızı yavaşça ön tarafa, başlangıç noktasına getirin."],"r":"3 set x 10 tekrar (duraksamalı)","e":"Ekipmansız","i":"Sırt kaslarının (lat) farkındalığını artırır, daha etkili çekiş sağlar.","v":"https://www.youtube.com/shorts/8hw539o42Qk"},{"b":"FR","n":"Dumbbell External Rotation","s":["Kolunuzu yana doğru 90 derece açın ve dirseğinizi bükün (L şekli).","Dirsek hizanızı hiç bozmadan, sadece ön kolunuzu yukarı doğru döndürün.","Rotator manşet kaslarındaki çalışmayı hissedin.","Ağırlığı kontrollüce başlangıç pozisyonuna geri indirin."],"r":"3x12 kısa duraksamalı","e":"Dambıl","i":"Omuz sağlığı için dış rotasyon kaslarını geliştirir.","v":"https://www.youtube.com/shorts/2cNR0fjrGcU"},{"b":"FR","n":"Dumbbell Pullover","s":["Bir bench'e dik olarak sadece kürek kemikleriniz üzerinde yatın.","Dambılı iki elinizle göğüs hizanızda tutun.","Kollarınızı hafif bükülü sabitleyerek ağırlığı başınızın arkasına doğru indirin.","Sırt (lat) kaslarınızı kullanarak ağırlığı tekrar göğüs hizanıza çekin."],"r":"3 x 10 yavaş kontrollü","e":"Dambıl + sehpa","i":"Omuz ve göğüs kafesi hareket aralığını ve gücünü artırır.","v":"https://www.youtube.com/shorts/z4AMgn8x4UM"},{"b":"FR","n":"Bar Hang","s":["Barı omuz genişliğinde kavrayın ve ayaklarınızı yerden keserek asılı kalın.","Omuzlarınızı kulaklarınıza yapıştırmayın; kürek kemiklerinizi hafifçe aşağı bastırarak durun.","Vücudunuzun sallanmasını önlemek için karın kaslarınızı sıkın.","Bu duruş, omuz stabilitesi ve omurga rahatlaması için mükemmeldir."],"r":"3 x 20-30 sn nefes odaklı","e":"Barfiks barı","i":"Omurgayı ve omuzları dekomprese eder (rahatlatır).","v":"https://www.youtube.com/watch?v=7UnTOQ3hAQA"},{"b":"FR","n":"Drop-down Pull-up","s":["Barın altına geçip zıplayarak çenenizi barın üzerine getirin.","Bu tepe noktasında bir an duraksayın.","Kollarınızı yavaşça açarak vücudunuzu tam 3 saniye sürecek şekilde kontrollüce aşağı indirin.","En alt noktaya ulaştığınızda hareketi tamamlayıp tekrar zıplayın."],"r":"3 set x 8 tekrar","e":"Barfiks barı","i":"Eksantrik kuvveti ve baş üstü vücut pozisyonunu geliştirir.","v":"https://www.youtube.com/watch?v=jaH1gmsQIW8"},{"b":"FR","n":"Rotational Row","s":["Direnç bandını göğüs hizanıza sabitleyin ve karşıya bakarak bandı tutun.","Bandı göğsünüze doğru çekerken gövdenizi döndürün.","Ayaklarınızın ve dizlerinizin karşıya bakmaya devam etmesini sağlayın.","Bandı yavaşça bırakırken gövdenizi de merkeze döndürün."],"r":"3 set x 6 tekrar/taraf","e":"Direnç bandı","i":"Serbest stildeki rotasyonel çekiş gücünü geliştirir.","v":"https://www.youtube.com/watch?v=ERjKEKhUXC4"},{"b":"FR","n":"Ankle ABCs","s":["Bir sandalyeye oturun veya yere uzanıp bir bacağınızı havaya kaldırın.","Sadece ayak bileğinizi kullanarak hayali bir kalemle havaya alfabenin tüm harflerini büyükçe yazın.","Hareketin sadece bilekten gelmesine odaklanın.","Bu, yüzücülerin ayak vuruşu (kick) esnekliği için temel bir mobilitat egzersizidir."],"r":"Her ayak için tüm alfabe","e":"Ekipmansız","i":"Ayak bileği hareketliliği ve kontrolünü artırır.","v":"https://www.youtube.com/watch?v=9FNI1-EDEzM"},{"b":"FR","n":"Prone Flutter Kicking","s":["Yüzüstü yere uzanın ve ellerinizi alnınızın altında birleştirin.","Bacaklarınızı dizleri kırmadan, kalça kaslarınızı kullanarak yerden hafifçe kaldırın.","Suyun içindeki serbest ayak vuruşuna benzer şekilde küçük ve seri yukarı-aşağı vuruşlar yapın.","Hareketin dizden değil, tamamen kalçadan gelmesine özen gösterin."],"r":"3 x 30 sn kontrollü hız","e":"Ekipmansız","i":"Dizden kırma hatasını önler, kalça ve hamstringleri güçlendirir.","v":"https://www.youtube.com/watch?v=i5a_WnH_Lp4"},{"b":"FR","n":"Alternating Superman","s":["Yüzüstü uzanın, kollarınızı ileriye doğru gergin tutun.","Aynı anda sağ kolunuzu ve sol bacağınızı yerden 10-15 cm yukarı kaldırın.","1 saniye bekleyip yavaşça indirin ve ardından sol kol - sağ bacak çaprazıyla devam edin.","Belinizde aşırı baskı hissetmemek için karın kaslarınızı hafifçe içeride tutun."],"r":"3 x 10 tekrar/taraf","e":"Ekipmansız","i":"Arka vücut zincirinde gerginlik yaratarak serbest stilde vücut hattını korumayı sağlar.","v":"https://www.youtube.com/shorts/51qQlUZy8Mw"},{"b":"FR","n":"Dead Bug","s":["Sırt üstü yatın, dizlerinizi 90 derece büküp havaya kaldırın, kollarınızı tavana uzatın.","Belinizi yere tamamen yapıştırın.","Aynı anda sağ kolunuzu arkaya, sol bacağınızı ileriye doğru yavaşça uzatın.","Beliniz yerden kalkmadan başlangıca dönün ve diğer tarafla tekrarlayın."],"r":"3 x 8 tekrar/taraf","e":"Ekipmansız","i":"Uzuvlar hareket halindeyken omurganın düz kalmasını ve gövde kontrolünü geliştirir.","v":"https://www.youtube.com/shorts/T3Vm2ie5i0A"},{"b":"FR","n":"Physioball Roll-Out","s":["Bir pilates topunun önünde diz çökün, ellerinizi veya ön kollarınızı topun üzerine koyun.","Vücudunuzu omuzdan dize kadar düz bir hat halinde tutarak topu kontrollüce ileriye doğru yuvarlayın.","Karın kaslarınızı sıkarak belinizin çökmesini engelleyin.","Gidebildiğiniz en uzak noktadan topu tekrar kendinize çekin."],"r":"3 x 8 tekrar","e":"Pilates topu","i":"Uzuvlar ileri uzanırken omurga pozisyonunu korumayı öğretir.","v":"https://www.youtube.com/shorts/91FN1IlHpQw"},{"b":"FR","n":"Superman","s":["Yüzüstü uzanın, kollar ileriye bacaklar geriye uzansın.","Karın kaslarınızı ve kalçanızı kullanarak el ve ayaklarınızı yerden aynı anda kaldırın.","Bakışlarınız yerde kalsın (boynunuzu zorlamayın).","Tepe noktasında 1-2 saniye bekleyip kontrollüce inin."],"r":"3 x 10 tekrar","e":"Ekipmansız","i":"Alt sırt ve kalçada gerginlik yaratarak bacakların su yüzeyinde kalmasına yardımcı olur.","v":"https://www.youtube.com/shorts/NVXQy0HNVzE"},{"b":"FR","n":"Pull Down","s":["Direnç bandını baş hizanızın üzerinde bir noktaya sabitleyin.","Bandı iki elinizle kavrayın; dirseklerinizi yere bakacak şekilde aşağıya çekin.","Çekiş sırasında kürek kemiklerinizi birbirine yaklaştırın ve göğsünüzü yukarıda tutun.","Bandı yavaşça yukarı bırakarak kanat kaslarınızdaki esnemeyi hissedin."],"r":"3 x 12 tekrar","e":"Direnç bandı","i":"Sırt kaslarını (lat) güçlendirerek daha etkili çekiş sağlar.","v":"https://www.youtube.com/shorts/ivxOS7i5F9I"},{"b":"FR","n":"Push Up","s":["Şınav pozisyonu alın, ellerinizi tam omuzlarınızın altına yerleştirin.","Aşağı inerken dirseklerinizi vücudunuza yakın tutun.","Göğsünüz yere yaklaşana kadar inin ve vücut düzlüğünü bozmadan kendinizi yukarı itin.","Bu form omuz sağlığını korur ve triceps gücünü artırır."],"r":"3 x 10-12 tekrar","e":"Ekipmansız","i":"Gövde stabilitesini korurken itici güç üretmeyi geliştirir.","v":"https://www.youtube.com/shorts/8t4URsVy1WE"},{"b":"FR","n":"Setting up Your Stroke (Catch)","s":["Ayakta durun ve bir kolunuzu sanki suyun üzerindeymiş gibi ileri uzatın.","Üst kolunuzu sabit tutarak, sadece ön kolunuzu dirsekten aşağı doğru bükün.","Avuç içinizin ve ön kolunuzun yere bakmasını sağlayarak erken dikey ön kol pozisyonunu taklit edin.","Yüzmedeki su tutuş (catch) tekniğini geliştirmek için yavaş ve odaklanmış yapın."],"r":"3 x 10 tekrar/kol","e":"Ekipmansız","i":"Su içindeki catch (suyu yakalama) hareketini karada öğrenmeyi sağlar.","v":"https://www.youtube.com/shorts/0WTBXa0ruPs"},{"b":"FR","n":"Double-Leg Extension","s":["Sırtüstü yatın ve dizlerinizi karnınıza doğru çekin.","Belinizin yerle olan temasını koruyarak iki bacağınızı aynı anda ileri uzatın.","Bacaklarınız dümdüz olduğunda bir an durun ve tekrar karnınıza çekin.","Eğer beliniz yerden kalkıyorsa, bacaklarınızı daha yüksek bir açıyla uzatın."],"r":"3 x 10 yavaş kontrollü","e":"Ekipmansız","i":"İki bacağın ağırlığına karşı karın gücü ve omurga kontrolü geliştirir.","v":"https://www.youtube.com/shorts/u-SKthJCcI4"},{"b":"FR","n":"Rolling Elbow Plank","s":["Ön kollarınızın üzerinde standart plank pozisyonu alın.","Vücudunuzu bozmadan, tek bir blok halinde sağ tarafa doğru dönerek yan plank pozisyonuna geçin.","Merkez noktaya dönün ve ardından beklemeksizin sol tarafa doğru dönün.","Hareket boyunca kalçanızın yere düşmesine veya havaya kalkmasına izin vermeyin."],"r":"3 x 6 tekrar/taraf","e":"Ekipmansız","i":"Yüzme sırasındaki rotasyon anında omurganın stabil kalmasını sağlar.","v":"https://www.youtube.com/shorts/GhJ1DK3fSDI"},{"b":"FR","n":"Reverse Hyperextension","s":["Yüksek bir sehpaya yüzüstü yatın, kalçanız sehpanın kenarında ve bacaklarınız boşlukta olsun.","Sehpanın yanlarından sıkıca tutun.","Bacaklarınızı dizleri bükmeden, kalça ve alt sırt kaslarınızı sıkarak gövde hizanıza kadar yukarı kaldırın.","Tepe noktasında 1 saniye bekleyip bacaklarınızı kontrollüce aşağı sarkıtın."],"r":"3 x 10 kontrollü","e":"Sehpa","i":"Kalça kaslarını aktive ederek su içindeki bacak pozisyonunu iyileştirir.","v":"https://www.youtube.com/shorts/FT9FFuMvDFw"},{"b":"FR","n":"Back Extension (FR)","s":["Ayaklarınızı bir desteğe takın veya bir partnerden tutmasını isteyin.","Elleriniz göğsünüzde çapraz veya baş arkasında olsun.","Gövdenizi kontrollüce aşağı indirin ve ardından bel/kalça kaslarınızla vücudunuz düz bir hat olana kadar kalkın.","Tepe noktasında sırt kaslarınızı iyice sıkıştırın."],"r":"3 x 10 kontrollü","e":"Sehpa","i":"Arka vücut kaslarını eğiterek bacakların su içinde aşağı düşmesini engeller.","v":"https://www.youtube.com/shorts/KcgaJBP4uxQ"},{"b":"BK","n":"Wide-Grip Pull-Down","s":["Barı veya bandı omuz genişliğinden daha açık bir açıyla kavrayın.","Dirseklerinizi aşağı ve hafifçe geriye doğru yönlendirerek ağırlığı üst göğsünüze doğru çekin.","Hareketin sonunda kürek kemiklerinizi ortada sıkıştırın.","Sırt kaslarınızdaki gerilimi hissederek ağırlığı kontrollüce yukarı bırakın."],"r":"3 x 10 kontrollü","e":"Direnç bandı veya makine","i":"Su içinde güçlü çekiş için sırt kaslarını güçlendirir.","v":"https://www.youtube.com/shorts/LOk8cpX-XHo"},{"b":"BK","n":"Bar Hang (BK)","s":["Bir barfiks barına elleriniz omuz genişliğinde olacak şekilde asılın.","Vücudunuzu tamamen serbest bırakın ancak omuzlarınızı aktif tutun.","Karın kaslarınızı hafifçe sıkarak vücudun sallanmasını önleyin.","Bu pozisyon omurlar arasındaki mesafeyi açar ve omuz stabilitesini artırır."],"r":"3 x 20-30 sn","e":"Barfiks barı","i":"Yoğun antrenman sonrası omuz, kaburga ve omurgadaki baskıyı azaltır.","v":"https://www.youtube.com/shorts/-4Yl2HkRdaM"},{"b":"BK","n":"Dumbbell Front Raise","s":["Ayakta dik durun, dizlerinizi çok hafif bükerek stabilite sağlayın.","Dambılları avuç içleri yere bakacak şekilde bacaklarınızın önünde tutun.","Kollarınızı dirsekleri kırmadan, tam karşıya doğru göz hizanıza kadar kaldırın.","Yavaş ve kontrollü bir tempoyla başlangıç pozisyonuna indirin."],"r":"3 x 10 kontrollü","e":"Dambıl","i":"Agresif kol toparlaması (recovery) ve omuz dayanıklılığı sağlar.","v":"https://www.youtube.com/shorts/cjOKXrOJo9w"},{"b":"BK","n":"Alternating Leg Extension","s":["Sırtüstü yatın ve kollarınızı başınızın üzerinde streamline şeklinde kilitleyin.","Belinizi yere tamamen yapıştırın.","Bacaklarınızı sırayla, yere değmeyecek kadar ileri uzatıp tekrar karnınıza çekin.","Hareket boyunca belinizin yerden kalkmasına asla izin vermeyin."],"r":"3 x 10 yavaş duraksamalı","e":"Ekipmansız","i":"Kollar baş üzerindeyken postür ve bacak kontrolünü geliştirir.","v":"https://www.youtube.com/shorts/BkWjcXeE7YI"},{"b":"BK","n":"Alternating Superman (BK)","s":["Yüzüstü uzanın, kollar ileri bacaklar geri gergin olsun.","Aynı anda sağ kolunuzu ve sol bacağınızı yerden kaldırıp 1 saniye bekleyin.","İndirin ve ardından sol kol ile sağ bacağınızı kaldırarak çapraz şekilde devam edin.","Bakışlarınızı yerde tutarak boynunuzu nötr pozisyonda bırakın."],"r":"3 x 10 tekrar/taraf","e":"Ekipmansız","i":"Arka vücut zincirinde gerginlik yaratarak postür ve hizalanmayı korumayı sağlar.","v":"https://www.youtube.com/shorts/K-Kv_5Q0Y3Q"},{"b":"BK","n":"Bear Plank to Plank Walkout","s":["Ayı plank pozisyonuyla başlayın (eller omuz, dizler kalça altında, yerden 2 cm yukarıda).","Dizlerinizi yere değdirmeden, ellerinizle sırayla ileriye doğru küçük adımlar atarak tam plank pozisyonuna geçin.","Ardından ellerinizle geri yürüyerek tekrar ayı plank pozisyonuna dönün.","Tüm süreçte kalçanızın havaya kalkmamasına odaklanın."],"r":"3 x 6 tekrar","e":"Ekipmansız","i":"Uzuvlar hareket ederken dinamik omurga hizalanmasını öğretir.","v":"https://www.youtube.com/shorts/PIiu5c5KTdI"},{"b":"BK","n":"Bird Dog (BK)","s":["Emekleme (dört ayak) pozisyonuna geçin.","Karın kaslarınızı sıkarak sağ kolunuzu ileri, sol bacağınızı arkaya dümdüz uzatın.","Vücudunuzun sağa veya sola yalpalamamasına dikkat edin.","2 saniye bekleyip yavaşça değişin."],"r":"3 x 10 kısa duraksamalı","e":"Ekipmansız","i":"Hareket halindeyken gövde ve omuz stabilitesi geliştirir.","v":"https://www.youtube.com/shorts/zJ6Splo2IRQ"},{"b":"BK","n":"Dead Bug (BK)","s":["Sırt üstü yatın, kollar havada, dizler 90 derece bükülü (masa pozisyonu).","Belinizi yere sabitleyin.","Sağ kolunuzu başınızın gerisine, sol bacağınızı ileriye doğru aynı anda yavaşça uzatın.","Başlangıca dönün ve diğer tarafla devam edin."],"r":"3 x 8 tekrar/taraf","e":"Ekipmansız","i":"Uzuvlar hareket ederken düz bir omurga koruma becerisini geliştirir.","v":"https://www.youtube.com/shorts/7xHLnivgLlU"},{"b":"BK","n":"Reverse Plank (BK)","s":["Bacaklarınız önünüzde düz şekilde oturun, ellerinizi kalçanızın arkasına koyun.","Kalçanızı yukarı itin ve topuklarınızla elleriniz üzerinde yükselin.","Vücudunuzun ön yüzü tavana paralel, omuzdan topuğa dümdüz bir hat oluşturun.","Kalçanızın aşağı düşmesine izin vermeden bekleyin."],"r":"3 x 20-30 sn statik","e":"Ekipmansız","i":"Arka vücut kaslarını güçlendirir ve postür farkındalığını artırır.","v":"https://www.youtube.com/shorts/7BGpQ_taKoo"},{"b":"BK","n":"Russian Twist","s":["Dizleriniz bükülü şekilde yere oturun ve gövdenizi hafifçe geriye yaslayın.","Zorlaştırmak için ayaklarınızı yerden bir miktar kaldırın.","Ellerinizi vücudunuzun sağından soluna, omuzlarınızı döndürerek değdirin.","Hareketin core bölgesinden gelmesine odaklanın."],"r":"3 x 12 tekrar/taraf","e":"Hafif ağırlık","i":"Omuz rotasyonu için gerekli güç ve dayanıklılığı artırır.","v":"https://www.youtube.com/shorts/npjegP_g5T0"},{"b":"BK","n":"Slow Bicycle","s":["Sırt üstü yatın, ellerinizi başınızın arkasına koyun.","Bir bacağınızı ileri uzatırken diğer dizinizi karnınıza çekin ve çapraz dirseğinizi o dize değdirin.","Bisiklet pedalına basar gibi akıcı ama kontrollü bir ritimle taraf değiştirin.","Boynunuzu çekiştirmek yerine gövdenizi döndürmeye odaklanın."],"r":"3 x 10 yavaş kontrollü","e":"Ekipmansız","i":"Dinamik hareket sırasında karın kası gücünü artırır.","v":"https://www.youtube.com/shorts/3AuKsGp2F1U"},{"b":"BK","n":"Tabletop (Crab) Bridge","s":["Dizleriniz bükülü, ayaklarınız yere basılıyken ellerinizi arkaya koyup oturun.","Kalçanızı yerden yukarı iterek gövdenizin yere paralel olmasını sağlayın.","Arka bacak (hamstring) ve sırt kaslarınızı sıkarak bu pozisyonda sabit kalın veya tekrarlı yapın."],"r":"3 x 10 tekrar veya 3 x 20 sn","e":"Ekipmansız","i":"Arka gövdeyi, kalçayı güçlendirir ve omuz hareket aralığını artırır.","v":"https://www.youtube.com/shorts/mOSO9MJ_gTo"},{"b":"BK","n":"Medicine-Ball Side Toss","s":["Duvara yan dönün, ayakları omuz genişliğinde açın ve dizleri hafif bükün.","Topu iki elinizle duvardan uzak olan kalçanızın hizasında tutun.","Gövdenizi hızla döndürerek topu kalçadan aldığınız güçle duvara sertçe fırlatın.","Duvardan seken topu kontrolü kaybetmeden yakalayın."],"r":"3 x 10 hızlı ritmik","e":"Sağlık topu","i":"Rotasyonel hızı ve ritmik hareket yeteneğini geliştirir.","v":"https://www.youtube.com/shorts/IuE_YwjELO8"},{"b":"BK","n":"Ankle ABCs (BK)","s":["Oturun veya sırt üstü yatın; bir bacağınızı serbest bırakmak için hafifçe kaldırın.","Sadece ayak bileğinizi kullanarak havada alfabenin harflerini büyükçe çizin.","Hareketin sadece bilek ekleminden gelmesine odaklanın."],"r":"Her ayak için tüm alfabe","e":"Ekipmansız","i":"Ayak bileği mobilitesini ve hareket aralığını geliştirir.","v":"https://www.youtube.com/shorts/YIIza9IeEBw"},{"b":"BK","n":"Ankle Sit (BK)","s":["Dizlerinizin üzerine çökün ve ayak parmak uçlarınızın arkaya baktığından emin olun.","Kalçanızı yavaşça topuklarınızın üzerine bırakarak ağırlığınızı verin.","Ayak bileklerinizin ön kısmındaki esnemeyi hissedin."],"r":"3 x 20-30 sn","e":"Ekipmansız","i":"Etkili ayak vuruşu için gerekli olan ayak bileği esnekliğini artırır.","v":"https://www.youtube.com/shorts/BAG9Pekhz9Q"},{"b":"BK","n":"Back Extension (BK)","s":["Hyperextension sehpasında ayaklarınızı sabitleyin.","Gövdenizi kontrollü bir şekilde aşağı indirin.","Kalça ve bel kaslarınızı kullanarak gövdeniz bacaklarınızla aynı çizgiye gelene kadar yukarı kalkın.","Belinizi aşırı geriye bükmeden, tepe noktasında kalçanızı 1 saniye sıkın."],"r":"3 x 10 sıkıştırma vurgulu","e":"Sehpa","i":"Hamstring ve glute kaslarını güçlendirerek ayak vuruşunu geliştirir.","v":"https://www.youtube.com/shorts/A__7gIgVm6U"},{"b":"BK","n":"Dumbbell Squat (BK)","s":["Güçlü ayak vuruşu için kalça ve ön bacak kaslarını güçlendirir.","Ayakları omuz genişliğinde açın ve ağırlıkları vücudun yanında tutun.","Dik duruşu bozmadan dizleri bükerek çömelin.","Ayaklarınızla yeri iterek tekrar ayağa kalkın."],"r":"3 x 12 tekrar","e":"Dambıl","i":"Güçlü ayak vuruşu için kalça ve bacak ön kaslarını güçlendirir.","v":"https://www.youtube.com/shorts/ufBSFYoCcWI"},{"b":"BK","n":"Glute Bridge","s":["Sırt üstü uzanın, bir dizinizi büküp ayağınızı yere basın, diğer bacağınızı havaya uzatın.","Yerdeki ayağınızın topuğundan güç alarak kalçanızı yukarı itin.","Kalçanız en üst seviyedeyken havadaki bacağınız ile gövdenizin aynı hizada olduğundan emin olun.","Kontrollü bir şekilde kalçanızı yere indirin ve tekrarlayın."],"r":"3 x 12 tekrar veya 3 x 20 sn","e":"Ekipmansız","i":"Kalçayı güçlendirir, omurga hizalanmasını ve vuruş gücünü artırır.","v":"https://www.youtube.com/shorts/bn_Gx9ZWpO0"},{"b":"BK","n":"Kettlebell Deadlift","s":["Geniş bir duruş alın ve ayak parmaklarını karşıya yönlendirin.","Kalçayı geriye doğru iterek (hinge) ağırlığı kontrollüce indirin.","Dizleri bükerek kettlebell'i yere yaklaştırın ve ardından güçle ayağa kalkın."],"r":"3 x 8 kontrollü","e":"Kettlebell veya dambıl","i":"Bacak ve kalça gücünü artırır, stabiliteyi geliştirir.","v":"https://www.youtube.com/shorts/CnkzCe6qeck"},{"b":"BK","n":"Physioball Leg Curl (BK)","s":["Sırtüstü yatın, kollar yanda destek olsun ve topuklar top üzerinde kalsın.","Topuklarla topu iterek kalçayı kaldırın ve topu kendinize çekin.","Kontrollü bir şekilde başlangıca dönün."],"r":"3 x 10 yavaş kontrollü","e":"Pilates topu","i":"Hamstring gelişimini sağlar, denge ve güç uygulama becerisini artırır.","v":"https://www.youtube.com/shorts/W3HnfV71jPE"},{"b":"BK","n":"Prone Flutter Kick (BK)","s":["Yüzüstü yatın, kollar yanda veya önde destek olsun.","Bir bacağınızı kalça ve sırt kaslarını sıkarak yerden kaldırın.","Hareketi kontrollüce tekrarlayın veya bacak değiştirin."],"r":"3 x 30 sn dönüşümlü","e":"Ekipmansız","i":"Dizden bükerek vurma hatasını düzeltir, hamstring ve glute kaslarını eğitir.","v":"https://www.youtube.com/shorts/Q3bPI-PFun0"},{"b":"BK","n":"Seated Leg Curl","s":["Bir bankın kenarına dik oturun.","Ayak bileklerinize direnç bandı sabitleyin veya makine kullanın.","Topuklarınızı, dizlerinizi bükerek bankın altına doğru güçlüce çekin.","Hareketin sonunda arka bacak kaslarınızın iyice kasıldığından emin olun."],"r":"3 x 12 tekrar","e":"Direnç bandı veya makine","i":"Ayak vuruşu için gerekli olan hamstring gücü ve dayanıklılığını artırır.","v":"https://www.youtube.com/shorts/Z-hoD2dCP1E"},{"b":"BK","n":"Reverse Lunge (BK)","s":["Ayakta dik durun ve ellerinizi belinize veya göğsünüze koyun.","Bir bacağınızla geriye doğru büyük bir adım atın.","Her iki diziniz de yaklaşık 90 derece bükülene kadar kalçanızı aşağı indirin.","Öndeki ayağınızın topuğundan güç alarak tek hamlede başlangıç pozisyonuna dönün."],"r":"3 x 10 tekrar/bacak","e":"Ekipmansız","i":"Alt vücut gücünü ve esnekliğini artırarak güçlü bir ayak vuruşu sağlar.","v":"https://www.youtube.com/shorts/H6LAzOUr7Hg"},{"b":"BK","n":"Alternating Front Raise","s":["Ayakta durun ve dizlerinizi çok hafif bükerek dengenizi sağlayın.","Bir kolunuzu dirseği kırmadan, avuç içi yere bakacak şekilde göz hizanıza kadar kaldırın.","Kolu kontrollüce indirirken diğer kolunuzla harekete başlayın.","Hareket boyunca gövdenizi sallamadan sabit tutmaya odaklanın."],"r":"3 x 10 kontrollü","e":"Dambıl","i":"Sırtüstü yüzmedeki alternatif kol hareketini taklit ederek toparlanma evresini geliştirir.","v":"https://www.youtube.com/shorts/0-h2c0-4Wsg"},{"b":"BK","n":"Face Pull","s":["Bandı veya kabloyu üstten tutuşla kavrayın.","Bandı yüzünüze doğru çekin.","Geriye çekerken kürek kemiklerinizi iyice birbirine doğru sıkıştırın.","Kollarınızı tekrar ileriye doğru uzatırken kürek kemiklerinizin birbirinden ayrılmasına izin verin."],"r":"3 x 15 tekrar","e":"Direnç bandı","i":"Üst sırt kaslarını güçlendirerek omuz sağlığını korur ve sakatlıkları önler.","v":"https://www.youtube.com/shorts/NFSxdYzSUyQ"},{"b":"BK","n":"Single-Arm Dumbbell Bench Press","s":["Bir sehpa üzerine sırtüstü yatın ve tek elinize bir dambıl alın.","Vücudunuzun dengesini bozmadan dambılı tavana doğru dümdüz itin.","Hareket sırasında gövdenizin hareket etmemesini sağlayarak omurga stabilitesini koruyun.","Dambılı kontrollü bir şekilde başlangıç pozisyonuna indirin."],"r":"3 x 10 tekrar/taraf","e":"Dambıl + sehpa","i":"Dengesiz pozisyonlarda güç üretmeyi ve omurga stabilitesini korumayı öğretir.","v":"https://www.youtube.com/shorts/k36axUWMVkM"},{"b":"BK","n":"Lateral Cord Squeeze","s":["Direnç bandını önünüzdeki sabit bir noktaya bağlayarak başlayın.","Sırt kaslarınızı kullanarak kollarınızı iki yana doğru açın.","Kollarınızı açarken kürek kemiklerinizi birbirine doğru yaklaştırın.","En uç noktada kaslarınızın kasıldığını hissederek 3-5 saniye boyunca bekleyin."],"r":"3 x 10 tekrar (3-5 sn tutma)","e":"Direnç bandı","i":"Sırtüstü çekişine güç veren sırt kaslarının farkındalığı.","v":"https://www.youtube.com/watch?v=T4ixvkMa2ws"},{"b":"BR","n":"Simple Hip Flexor Stretch","s":["Eller ve dizler üzerinde dururken bir bacağınızı arkaya dümdüz uzatın ve kalça kasınızı sertçe sıkın.","Ardından aynı dizinizi karnınıza doğru çekin ve tekrar geriye uzatın.","Bu dinamik esneme, kalça fleksörlerini rahatlatırken kalça kaslarını aktive eder.","Belinizi bükmemeye odaklanarak her iki bacak için uygulayın."],"r":"3 set x 8 tekrar/taraf","e":"Ekipmansız","i":"Kalça hareketliliğini artırır, kasık sakatlıklarını önler.","v":"https://www.youtube.com/watch?v=vB9PyAJ4hp8"},{"b":"BR","n":"Dumbbell Row (BR)","s":["Bir elinizle bench'e dayanın, sırtınızı düz tutun.","Diğer elinizdeki dambılı, dirseğinizi vücudunuza yakın tutarak kalçanıza doğru çekin.","Çekiş sırasında kürek kemiğinizi omurganıza doğru yaklaştırın.","Ağırlığı kontrollü bir şekilde aşağı indirin."],"r":"3 x 12 tekrar/taraf","e":"Dambıl","i":"Kanat (lat) kası aktivasyonunu ve kor gücünü artırır.","v":"https://www.youtube.com/watch?v=VDDE6IMMY1Y"},{"b":"BR","n":"Back Extension (BR)","s":["Back extension sehpasında ayaklarınızı sabitleyin.","Gövdenizi kontrollüce aşağı eğin.","Kalça ve bel kaslarınızı sıkarak vücudunuz bacaklarınızla düz bir hat oluşturana kadar kalkın.","Belinizi aşırı geriye bükmekten kaçının."],"r":"3 x 10 tekrar","e":"Sehpa","i":"Hareket aralığı, sırt gücü ve gövde kontrolü.","v":"https://www.youtube.com/shorts/FIdI71dYFXc"},{"b":"BR","n":"Bar Hang (BR)","s":["Bir barfiks barını omuz genişliğinde kavrayın.","Ayaklarınızı yerden keserek vücudunuzu serbest bırakın; kollarınız tam gergin olsun.","Omuzlarınızı kulaklarınıza yaklaştırmayın; karın kaslarınızı hafifçe sıkın.","Bu hareket omurganın dekompresyonu ve kavrama gücü için çok etkilidir."],"r":"3 x 20-30 sn","e":"Barfiks barı","i":"Güç, mobilite, omuz ve gövde kontrolü.","v":"https://www.youtube.com/shorts/8-aT-MUPgoY"},{"b":"BR","n":"Bear Plank (BR)","s":["Dört ayak pozisyonuna geçin, eller omuz, dizler kalça altında olsun.","Ayak parmak uçlarınızı yere takın ve dizlerinizi yerden sadece 2-5 cm yukarı kaldırın.","Sırtınızı dümdüz tutun ve karın kaslarınızı iyice sıkın.","Belinizin çökmemesine veya kalçanızın çok yukarı kalkmamasına dikkat ederek bekleyin."],"r":"3 x 20-30 sn statik","e":"Ekipmansız","i":"Karın kası gücü ve omurga stabilitesi.","v":"https://www.youtube.com/shorts/-yXvyQkaMz0"},{"b":"BR","n":"Double Leg Raise","s":["Sırt üstü yatın, ellerinizi destek için kalçanızın altına yerleştirin.","Bacaklarınızı dizleri kırmadan yavaşça 90 dereceye kadar kaldırın.","İndirirken topuklarınızın yere değmesine izin vermeden, yerin hemen üzerinde durup tekrar yukarı çekin.","Belinizin yerden kalkmadığından emin olun."],"r":"3 x 10 tekrar","e":"Ekipmansız","i":"Omurga ve kalça kontrolü.","v":"https://www.youtube.com/shorts/wYVXOSbZmlU"},{"b":"BR","n":"Lying Back Extension","s":["Yüzüstü yere uzanın, ellerinizi alnınızın altına koyun veya yanlara uzatın.","Sadece alt sırt kaslarınızı kullanarak göğsünüzü yerden birkaç santim yukarı kaldırın.","Tepe noktasında 1 saniye bekleyip yavaşça aşağı inin.","Ayaklarınızın yerden kalkmamasına özen gösterin."],"r":"3 x 12 tekrar","e":"Ekipmansız","i":"Sırt gücü ve omurga kontrolü.","v":"https://www.youtube.com/shorts/FIdI71dYFXc"},{"b":"BR","n":"Physioball Rollout (BR)","s":["Dizlerinizin üzerinde durun, ellerinizi pilates topunun üzerine yerleştirin.","Karın kaslarınızı sıkarak, gövdenizi ve kollarınızı ileriye doğru top üzerinde yuvarlayın.","Belinizin çökmediği en uzak noktaya kadar gidip başlangıca dönün."],"r":"3 x 8 tekrar","e":"Pilates topu","i":"Kollar baş üzerindeyken gövde ve omurga kontrolü.","v":"https://www.youtube.com/shorts/6kGTSPq7css"},{"b":"BR","n":"Plank (BR)","s":["Şınav pozisyonunda elleriniz tam omuzlarınızın altında olacak şekilde durun.","Kalçanızı ne çok yukarı kaldırın ne de aşağı sarkıtın; vücudunuz dümdüz bir tahta gibi olmalı.","Karın, kalça ve bacak kaslarınızı aktif olarak sıkarak bu pozisyonda bekleyin."],"r":"3 x 25-30 sn","e":"Ekipmansız","i":"Omuz ve gövde gücü/stabilitesi.","v":"https://www.youtube.com/shorts/UGKqmHrbvXs"},{"b":"BR","n":"Reverse Plank (BR)","s":["Bacaklarınız önünüzde düz olacak şekilde yere oturun.","Ellerinizi kalçanızın hemen arkasına, parmak uçlarınız ayaklarınıza bakacak şekilde yerleştirin.","Topuklarınızdan ve ellerinizden güç alarak kalçanızı yukarı itin.","Omuzdan topuğa kadar vücudunuzun dümdüz bir çizgi oluşturmasını sağlayın."],"r":"3 x 20-30 sn statik","e":"Ekipmansız","i":"Sırt kaslarının güçlenmesi.","v":"https://www.youtube.com/shorts/Oq24-ql6nhM"},{"b":"BR","n":"Sit-Up Into Streamline","s":["Sırt üstü yatın, dizler bükülü, kollarınız başınızın arkasında dümdüz uzanmış olsun.","Mekik çekerek gövdenizi kaldırırken, kollarınızı kulaklarınızın yanına getirip streamline pozisyonu alın.","Hareketin sonunda gövdeniz dik, kollarınız başınızın üzerinde ok gibi gergin olmalı.","Yavaşça başlangıç pozisyonuna, kollarınızı bozmadan geri yatın."],"r":"3 x 10 tekrar","e":"Ekipmansız","i":"Çekiş sonrası streamline pozisyonuna geçiş pratiği.","v":"https://www.youtube.com/shorts/QSDoWVLqC_Y"},{"b":"BR","n":"45-Degree Lunge","s":["Dik durun ve tam yanınız ile tam önünüzün ortasındaki (45 derecelik çapraz) yöne doğru büyük bir adım atın.","Adım attığınız bacağınızın dizini bükerek alçalın.","Gövdenizi dik tutmaya devam edin.","Adım attığınız ayağınızla yeri iterek başlangıç pozisyonuna geri dönün."],"r":"3 x 10 tekrar/bacak","e":"Ekipmansız","i":"Kasık kaslarını güçlendirir ve hızı artırır.","v":"https://www.youtube.com/shorts/8rGktR8a3tE"},{"b":"BR","n":"90/90 Hip Windshield Wipers","s":["Yere oturun, dizlerinizi 90 derece bükün ve ayaklarınızı genişçe açın.","Ellerinizi destek için arkanıza koyun.","Her iki dizinizi de aynı yöne doğru (silecek gibi) yere yaklaştırın.","Ardından dizleri orta noktadan geçirip diğer tarafa devirin."],"r":"3 x 8 tekrar/taraf","e":"Ekipmansız","i":"Kalça hareket aralığını geliştirir.","v":"https://www.youtube.com/shorts/eNvELu8tKdg"},{"b":"BR","n":"Bent-Knee Calf Raise","s":["Dizlerinizi hafifçe bükün (yarım squat gibi) ve bu bükülmeyi hareket boyunca bozmayın.","Dizler bükülüyken parmak uçlarınızda yükselebildiğiniz kadar yukarı kalkın.","Topuklarınızı yavaşça yere indirin.","Dizlerin bükülü olması, baldırın daha derindeki kasını hedef alır."],"r":"3 x 15 tekrar","e":"Ekipmansız veya basamak","i":"Ayak bileği hareket aralığı ve vuruş sonu snap etkisi.","v":"https://www.youtube.com/shorts/3yt8SjaV5_Y"},{"b":"BR","n":"Goblet Squat","s":["Bir dambılı veya kettlebell'i iki elinizle göğüs hizanızda sıkıca tutun.","Ayaklarınızı omuz genişliğinde açın.","Sırtınızı dik tutarak dizleriniz ve kalçanızla aşağı çömelin.","Topuklardan güç alarak kalkın."],"r":"3 x 12 tekrar","e":"Dambıl veya kettlebell","i":"Suya karşı itiş yapacak bacak kaslarının gücü.","v":"https://www.youtube.com/shorts/UV3LoKLkvcE"},{"b":"BR","n":"Lateral Lunge","s":["Dik durun, ellerinizi göğsünüzde birleştirin.","Direkt olarak sağa veya sola büyük bir adım atın.","Adım attığınız bacağınızın dizini büküp kalçanızı geriye vererek alçalın, diğer bacağınızın dümdüz kalmasını sağlayın.","Sabit kalan bacağınızın iç kısmındaki gerilmeyi hissedin ve itiş yaparak merkeze dönün."],"r":"3 x 10 tekrar/taraf","e":"Ekipmansız","i":"Kasık kaslarını güçlendirir ve esnetir.","v":"https://www.youtube.com/shorts/wwbjQYxZPjQ"},{"b":"BR","n":"Seated Hamstring Curl","s":["Bir bankın kenarına dik oturun.","Ayak bileklerinize bir direnç bandı sabitleyin veya makine kullanın.","Topuklarınızı, dizlerinizi bükerek bankın altına doğru güçlüce çekin.","Arka bacak kaslarınızdaki (hamstring) kasılmayı hissedin."],"r":"3 x 12 tekrar","e":"Direnç bandı veya makine","i":"Bacakların vuruş öncesi hızlı toparlanması.","v":"https://www.youtube.com/shorts/Z-hoD2dCP1E"},{"b":"BR","n":"Crossover Lunge","s":["Dik durun.","Bir bacağınızı diğer bacağınızın önünden çapraz geçecek şekilde ileri ve yana doğru atın.","Her iki dizinizi bükerek alçalın.","Gövdenizi öne bakan bacağınızla aynı hizada tutmaya çalışın ve başlangıca dönün."],"r":"3 x 10 tekrar/bacak","e":"Ekipmansız","i":"Kalçanın dış kaslarını geliştirir, güç ve hareket aralığı kazandırır.","v":"https://www.youtube.com/shorts/GqkN_1CjcLs"},{"b":"BR","n":"Romanian Deadlift","s":["Ağırlıkları bacaklarınızın önünde tutun.","Dizlerinizi çok az bükülü sabitleyin.","Kalçanızı mümkün olduğunca geriye iterek gövdenizi yere paralel olana kadar indirin.","Arka bacak gerilince kalçayı sıkarak kalkın."],"r":"3 x 10 tekrar","e":"Dambıl","i":"Hamstring kaslarını güçlendirerek bacakların toparlanmasına yardımcı olur.","v":"https://www.youtube.com/shorts/aBty0_FEqc4"},{"b":"BR","n":"Squat Jump","s":["Ayaklarınızı omuz genişliğinde açıp yarım squat pozisyonuna inin.","Kollarınızı arkadan öne doğru savurarak bacaklarınızın tüm gücüyle yukarı zıplayın.","Havada vücudunuzu tam gergin tutun.","Yere yumuşak bir iniş yapın, dizlerinizi büküp darbeyi emerek."],"r":"3 x 6 tekrar","e":"Ekipmansız","i":"Ayak vuruşuna güç veren kuadriseps, hamstring ve glute kaslarını geliştirir.","v":"https://www.youtube.com/shorts/un4nE80u8EI"},{"b":"BR","n":"Adductor Rock","s":["Bir diziniz üzerinde dururken diğer bacağınızı yan tarafa doğru dümdüz uzatın.","Ellerinizi destek için yere koyun.","Sırtınızı düz tutarak kalçanızı yavaşça arkadaki topuğunuza doğru itin.","İç bacak kaslarınızda derin bir esneme hissedince tekrar öne gelin."],"r":"3 x 8 tekrar/taraf","e":"Ekipmansız","i":"Kasık sakatlıklarını önler, kurbağalama ayak vuruşunu rahatlatır.","v":"https://www.youtube.com/watch?v=5z8nOKaQ6tI"},{"b":"BR","n":"Adımlı Lateral Lunge","s":["Dik durun, ellerinizi göğüs hizanızda birleştirin.","Sağa veya sola doğru büyük ve hızlı bir adım atın.","Adım attığınız bacağın dizini büküp kalçayı geri iterek alçalın; diğer bacak düz kalsın.","Yerdeki ayağınızla kendinizi güçlüce iterek tek hamlede başlangıç pozisyonuna dönün."],"r":"3 x 8 tekrar/taraf","e":"Ekipmansız veya kettlebell","i":"Kurbağalama ayak vuruşu için iç bacak (adductor) gücü.","v":"https://www.youtube.com/watch?v=-Xh9oPtxxNQ"},{"b":"FLY","n":"Prone Floor Angel","s":["Yüzüstü yere uzanın, kollarınızı Y şeklinde ileriye doğru uzatın.","Kollarınızı ve göğsünüzü hafifçe yerden kaldırın (bakışlar yerde kalmalı).","Dirseklerinizi yanlara doğru W harfi oluşturacak şekilde çekerek kürek kemiklerinizi ortada sıkıştırın.","Kollarınızı tekrar kontrollüce ileri uzatarak başlangıca dönün."],"r":"3 x 12 yavaş tekrar","e":"Ekipmansız","i":"Omuz hareket aralığını ve su içindeki çekiş pozisyonunu iyileştirir.","v":"https://www.youtube.com/watch?v=c5nE-m5-vzA"},{"b":"FLY","n":"Straight-Arm Pull-Down (FLY)","s":["Bandı baş hizanızın üzerinde bir yere sabitleyin ve hafifçe öne eğilerek atletik duruş alın.","Kollarınızı kırmadan, bandı yukarıdan bacaklarınıza kadar geniş bir yay çizerek çekin.","Çekiş sırasında omuzlarınızı aşağıda ve geride tutarak kanat kaslarınızı sıkıştırın.","Bandı kontrollü bir şekilde yukarı bırakarak sırtınızdaki esnemeyi hissedin."],"r":"3 x 12 tekrar","e":"Direnç bandı","i":"Dikey çekiş gücünü ve kanat kası etkileşimini artırır.","v":"https://www.youtube.com/watch?v=f3CKLV2pwZE"},{"b":"FLY","n":"Alternating Bird Dog (FLY)","s":["Dört ayak pozisyonunda sırtınızı masa gibi düz tutun.","Sağ kolunuzu ileri, sol bacağınızı arkaya dümdüz uzatın ve 1 saniye bekleyin.","Karnınızı sıkarak belinizin çukurlaşmasını engelleyin.","Kontrollüce başlangıca dönüp çapraz tarafla devam edin."],"r":"3 x 10 tekrar/taraf","e":"Ekipmansız","i":"Omurga stabilitesini bozmadan uzuv hareket kontrolü.","v":"https://www.youtube.com/watch?v=mOCsMXwZGnc"},{"b":"FLY","n":"Back Extension Hold","s":["Yüzüstü yere uzanın veya bir hiper-ekstansiyon sehpasının üzerine yerleşin.","Ellerinizi başınızın yanına koyun veya göğsünüzde çaprazlayın.","Bel ve sırt kaslarınızı kullanarak göğsünüzü yerden yukarı kaldırın.","En üst noktada omurganızı bozmadan, bakışlarınız yerde olacak şekilde bekleyin."],"r":"3 x 20-30 sn dayanıklılık","e":"Sehpa (isteğe bağlı)","i":"Sırt kas dayanıklılığı ve kol toparlama kontrolü.","v":"https://www.youtube.com/watch?v=2Ih_W3_Jn9M"},{"b":"FLY","n":"Bear Plank (FLY)","s":["Elleriniz omuz, dizleriniz kalça hizanızda olacak şekilde emekleme pozisyonu alın.","Ayak parmak uçlarınızı yere takın ve dizlerinizi yerden sadece 2-3 cm yukarı kaldırın.","Sırtınızı bir masa gibi dümdüz tutun ve karın kaslarınızı beton gibi sıkın.","Dizlerinizin yere değmesine izin vermeden bu pozisyonda sabit kalın."],"r":"3 x 25-30 sn statik","e":"Ekipmansız","i":"Karın kası gücü ve gövde kontrolü.","v":"https://www.youtube.com/watch?v=XhOLBBCJWoU"},{"b":"FLY","n":"Lying Double-Leg Extension","s":["Sırt üstü yatın, dizlerinizi bükün ve bacaklarınızı kalça hizanızda (90 derece) havada tutun.","Belinizin yerle olan temasını hareket boyunca koruyun.","İki bacağınızı aynı anda kontrollü bir şekilde ileriye uzatın.","Ardından karın kaslarınızı sıkarak başlangıç pozisyonuna geri çekin."],"r":"3 x 10 tekrar","e":"Ekipmansız","i":"Bacakların omurgadan bağımsız hareketi ve karın gücü.","v":"https://www.youtube.com/watch?v=JQd_SLjONjw"},{"b":"FLY","n":"Lying Superman (FLY)","s":["Yüzüstü uzanın ve kollarınızı başınızın üzerinde ileriye doğru gergin tutun.","Aynı anda hem kollarınızı hem de bacaklarınızı yerden 10-15 cm yukarı kaldırın.","Tepe noktasında 1-2 saniye bekleyerek sırt ve kalça kaslarınızın kasıldığını hissedin.","Kontrollü bir şekilde aşağı inin; boynunuzu çok fazla geriye bükmeyin."],"r":"3 x 10 tekrar","e":"Ekipmansız","i":"Omurga kavis kabiliyeti ve kalça pozisyonu koruma.","v":"https://www.youtube.com/watch?v=dNITZf2vHdg"},{"b":"FLY","n":"Physioball Knee Tuck","s":["Elleriniz yerde şınav pozisyonu alın ve ayak kaval kemiklerinizi bir pilates topunun üzerine koyun.","Vücudunuzu omuzdan ayak bileğine kadar düz bir hizada tutun.","Karın kaslarınızı kullanarak dizlerinizi göğsünüze doğru çekin.","Tekrar bacaklarınızı geriye iterek başlangıç pozisyonuna (plank) dönün."],"r":"3 x 8 tekrar","e":"Pilates topu","i":"Gövde gücü ve omuz stabilitesi.","v":"https://www.youtube.com/watch?v=2dGYDSf9_9M"},{"b":"FLY","n":"Physioball Rollout (FLY)","s":["Pilates topunun önünde diz çökün ve ellerinizi topun üzerine koyun.","Kalçanızdan itibaren vücudunuzu ileriye doğru uzatarak topu kontrollüce ileri yuvarlayın.","Karın bölgenizi sıkı tutarak belinizin çökmesine izin vermeyin.","Gidebildiğiniz en uzak noktada bir an bekleyip tekrar başlangıca dönün."],"r":"3 x 8 tekrar","e":"Pilates topu","i":"Kollar öndeyken aşırı bel kavisini önleme becerisi.","v":"https://www.youtube.com/watch?v=HJlSLs9lb0U"},{"b":"FLY","n":"Reverse Plank (FLY)","s":["Bacaklarınız önünüzde düz olacak şekilde yere oturun, ellerinizi kalçanızın hemen arkasına yerleştirin.","Topuklarınızdan ve ellerinizden güç alarak kalçanızı yerden kaldırın.","Omuzdan topuğa kadar vücudunuzun dümdüz bir çizgi oluşturmasını sağlayın.","Kalçanızın aşağı düşmesine izin vermeden bekleyin."],"r":"3 x 25-30 sn","e":"Ekipmansız","i":"Sırt ve hamstring dayanıklılığı.","v":"https://www.youtube.com/watch?v=oAWHTkVo4zQ"},{"b":"FLY","n":"Tabletop (Crab) Bridge (FLY)","s":["Dizleriniz bükülü, ayaklarınız yere basılı şekilde yere oturun ve ellerinizi arkaya koyun.","Kalçanızı yerden yukarı iterek gövdenizin yere paralel bir masa şekli almasını sağlayın.","Kalçanızı ve arka bacak kaslarınızı sıkarak bekleyin veya tekrarlı yapın."],"r":"3 x 10 tekrar veya 3 x 20 sn","e":"Ekipmansız","i":"Sırt ve hamstring dayanıklılığı.","v":"https://www.youtube.com/watch?v=t1KsEMnAnTk"},{"b":"FLY","n":"V-Up","s":["Sırt üstü dümdüz uzanın, kollarınızı baş arkasına alın.","Tek bir patlayıcı hareketle hem gövdenizi hem de bacaklarınızı havaya kaldırarak ellerinizle ayak uçlarınıza dokunmaya çalışın.","Tepe noktasında kalçanız üzerinde dengede kalarak V şekli oluşturun.","Yavaşça ve kontrollüce başlangıç pozisyonuna inin."],"r":"3 x 8 tekrar","e":"Ekipmansız","i":"Gövde merkez gücü ve çekiş kontrolü.","v":"https://www.youtube.com/watch?v=YhxNVoT47v0"},{"b":"FLY","n":"Ankle ABCs (FLY)","s":["Bir sandalyeye oturun veya sırt üstü yatın; bir bacağınızı hafifçe havaya kaldırın.","Sadece ayak bileğinizi kullanarak havada alfabenin harflerini büyük ve belirgin şekilde çizin.","Hareketin sadece bilekten geldiğinden, dizin oynamadığından emin olun.","Diğer ayak için de tüm alfabeyi tekrarlayın."],"r":"Her ayak için tüm alfabe","e":"Ekipmansız","i":"Ayak bileği mobilitesi ve su itişi.","v":"https://www.youtube.com/watch?v=0jI300i3NCw"},{"b":"FLY","n":"Ankle Sit (FLY)","s":["Dizlerinizin üzerine çökün ve ayak parmak uçlarınızın arkaya baktığından emin olun.","Kalçanızı yavaşça topuklarınızın üzerine bırakarak ağırlığınızı verin.","Gövdenizi dik tutun; ayak bileklerinizin ön kısmındaki esnemeyi hissedin.","Esneme çok yoğun gelirse ellerinizi yere koyarak yükü hafifletebilirsiniz."],"r":"3 x 20-30 sn","e":"Ekipmansız","i":"Ayak bileği esnekliği (Point konumu).","v":"https://www.youtube.com/watch?v=4SZPjqz6dJs"},{"b":"FLY","n":"Box Jump","s":["Kutunun önünde ayaklarınız omuz genişliğinde açık şekilde durun.","Kollarınızı arkaya savurarak hız alın ve kutunun üzerine çift ayakla patlayıcı bir şekilde zıplayın.","Kutunun üzerine dizleriniz içeri kaçmadan, yumuşak bir iniş yapın.","Kutudan aşağı tek tek adım atarak inin."],"r":"3 x 6 tekrar","e":"Kutu","i":"Patlayıcı kuvvet, çıkış ve dönüşler.","v":"https://www.youtube.com/watch?v=4fdi7ExePl8"},{"b":"FLY","n":"Dumbbell Romanian Deadlift","s":["İki elinize dambılları alın ve bacaklarınızın önünde tutun.","Dizlerinizi çok hafif bükün, sırtınızı dümdüz tutarak kalçanızı geriye doğru itin.","Ağırlıkları bacaklarınıza yakın tutarak, arka bacak kaslarınızda gerilme hissedene kadar indirin.","Kalçanızı öne iterek başlangıç pozisyonuna dönün."],"r":"3 x 10 tekrar","e":"Dambıl","i":"Hamstring gücü ve vuruş toparlanması.","v":"https://www.youtube.com/watch?v=DfmlFBSv3c8"},{"b":"FLY","n":"Dumbbell Squat (FLY)","s":["Dambılları kollarınız yanlarda sarkık olacak şekilde tutun.","Ayaklarınızı omuz genişliğinde açın.","Sırtınızı dik tutarak kalçanızı aşağı indirin.","Topuklarınızdan güç alarak kalkın."],"r":"3 x 12 tekrar","e":"Dambıl","i":"Kuadriseps gücü ve vuruş kuvveti.","v":"https://www.youtube.com/watch?v=2_1U1jK2ylQ"},{"b":"FLY","n":"Dumbbell Lateral Raise","s":["Ayakta durun, dambılları yanlarınızda tutun.","Dirseklerinizi çok hafif bükülü tutarak, kollarınızı yanlara doğru omuz hizasına gelene kadar kaldırın.","Kollarınızın yere paralel olduğu noktada kısa bir süre duraklayın.","Ağırlıkları kontrollü ve yavaş bir tempoyla başlangıç pozisyonuna indirin."],"r":"3 x 12 tekrar","e":"Dambıl","i":"Omuz gücü ve kol toparlama (recovery).","v":"https://www.youtube.com/watch?v=sd14CCNuWjY"},{"b":"FLY","n":"Dumbbell Pullover (FLY)","s":["Bir bench üzerine sırt üstü yatın, ayaklarınız yere sağlam bassın.","Tek bir dambılı iki elinizle, kollarınız göğüs hizanızda dik olacak şekilde tutun.","Dirseklerinizi çok hafif bükülü tutarak, ağırlığı kontrollüce başınızın arkasına doğru indirin.","Göğüs ve kanat kaslarınızda gerilmeyi hissedince ağırlığı tekrar göğüs hizanıza çekin."],"r":"3 x 10 tekrar","e":"Dambıl + sehpa","i":"Omuz mobilitesi ve çekiş başlangıcı.","v":"https://www.youtube.com/watch?v=ZEte4WZZ0rQ"},{"b":"FLY","n":"Dumbbell Shoulder Press","s":["Oturarak veya ayakta, dambılları omuz hizanızda, avuç içleri karşıya bakacak şekilde tutun.","Nefes vererek dambılları kollarınız tam gerilene kadar yukarı itin.","Yavaşça omuz hizanıza geri indirerek hareketi tekrarlayın."],"r":"3 x 10 tekrar","e":"Dambıl","i":"Omuz stabilitesi ve çekiş başlangıç kontrolü.","v":"https://www.youtube.com/watch?v=vDNuIuWbUiM"},{"b":"FLY","n":"Medicine Ball Slam","s":["Ayaklarınızı omuz genişliğinde açın, sağlık topunu iki elinizle başınızın üzerine kaldırın.","Tüm vücut ağırlığınızı ve core gücünüzü kullanarak topu yere sertçe fırlatın.","Fırlatırken kalçanızı hafifçe geriye vererek squat pozisyonuna yaklaşın.","Topu yerden alıp tekrar baş üzerine kaldırarak devam edin."],"r":"3 x 8 tekrar","e":"Sağlık topu","i":"Patlayıcı çekiş gücü üretimi.","v":"https://www.youtube.com/watch?v=m_808g_J_Qs"},{"b":"FLY","n":"Push-Up (FLY)","s":["Elleriniz omuz hizanızda, vücudunuz başınızdan topuklarınıza kadar dümdüz olacak şekilde plank pozisyonu alın.","Dirseklerinizi yanlara doğru yaklaşık 45 derece açarak göğsünüz yere yaklaşana kadar inin.","Karın ve kalça kaslarınızı sıkarak vücut formunu bozmadan kendinizi yukarı itin."],"r":"3 x 10-12 tekrar","e":"Ekipmansız","i":"Göğüs kası gücü ve gövde pozisyonu.","v":"https://www.youtube.com/watch?v=kY9bK_JdLwA"},{"b":"FLY","n":"Triceps Press-Down","s":["Kablo makinesinin veya direnç bandının önünde dik durun, dirseklerinizi gövdenize sabitleyin.","Sadece ön kollarınızı kullanarak barı veya bandı kollarınız tam düzelene kadar aşağı itin.","Dirseklerinizin vücudunuzdan ayrılmamasına dikkat edin.","Yavaşça başlangıç pozisyonuna dönün."],"r":"3 x 12 tekrar","e":"Direnç bandı","i":"Çekiş boyunca dirsek stabilitesi.","v":"https://www.youtube.com/watch?v=cv1M8nl_Xa8"},{"b":"FLY","n":"Wide-Grip Pull-Down (FLY)","s":["Lat pulldown makinesinde barı omuz genişliğinden daha açık bir açıyla kavrayın.","Göğsünüzü hafifçe yukarı kaldırarak barı üst göğüs hizanıza doğru çekin.","Çekiş sırasında dirseklerinizi yanlara ve aşağıya doğru yönlendirin.","Ağırlığı kontrollüce yukarı bırakarak kanat kaslarınızı esnetin."],"r":"3 x 10 tekrar","e":"Direnç bandı veya makine","i":"Çekişi güçlendiren kanat kasları.","v":"https://www.youtube.com/watch?v=_-k7B367Jdk"},{"b":"FLY","n":"T-Spine Reach","s":["Sırtınızın üst-orta kısmına bir sağlık topu yerleştirip üzerine yatın.","Ellerinizi başınızın arkasında kenetleyin, dizlerinizi bükün.","Nefes vererek göğüs kafesinizi tavana doğru açın ve geriye doğru esneyin.","Bu pozisyonda 2-3 saniye bekleyip başlangıca dönün."],"r":"3 x 8 tekrar","e":"Sağlık topu","i":"Torasik omurga hareketliliğini artırarak yunus ayak vuruşunu güçlendirir.","v":"https://www.youtube.com/watch?v=8ad--s2VIVA"},{"b":"FLY","n":"Yüzme Çekişi (FLY)","s":["Direnç bandını göğüs hizanıza sabitleyin ve hafifçe öne eğilerek atletik duruş alın.","Kollarınızı ileri uzatın; çekişe başlarken dirseklerinizi yüksek tutup bandı kalçanıza doğru çekin.","Suyun içindeki kelebek çekişini taklit ederek çekişin sonunda triceps kaslarınızı sıkın.","Bandı kontrollü bir şekilde ileri bırakarak hareketi tekrarlayın."],"r":"3 x 10 tekrar / 30 sn; 3 raunt","e":"Direnç bandı","i":"Lat kaslarını çalıştırır ve çekiş gücünü artırır.","v":"https://www.youtube.com/watch?v=frkjewih3PE"},{"b":"FLY","n":"Bar Hang (FLY)","s":["Bir barfiks barını omuz genişliğinde kavrayın.","Ayaklarınızı yerden keserek kollarınız tam gergin şekilde asılı kalın.","Omuzlarınızı kulaklarınızdan uzak tutun ve core bölgenizi sıkın.","Bu pozisyonu belirtilen süre boyunca koruyun."],"r":"3 x 20-30 sn","e":"Barfiks barı","i":"Omuz gücü ve hareket aralığı.","v":"https://www.youtube.com/watch?v=glMwhFwRKzo"},{"b":"FLY","n":"Reverse Lunge (FLY)","s":["Ayakta dik durun.","Bir bacağınızla geriye doğru büyük bir adım atın.","Her iki diziniz de yaklaşık 90 derece bükülene kadar kalçanızı aşağı indirin.","Öndeki ayağınızdan güç alarak başlangıç pozisyonuna dönün."],"r":"3 x 10 tekrar/bacak","e":"Ekipmansız","i":"Bacak gücü ve kalça mobilitesi.","v":"https://www.youtube.com/watch?v=apqfohvxdM0"},{"b":"General","n":"Engage Your Lats","s":["Bir direnç bandını yüksek bir noktaya sabitleyin ve kollarınız gergin şekilde tutun.","Kollarınızı kırmadan, bandı yukarıdan aşağıya doğru kalçanıza kadar çekin.","Çekiş sırasında göğsünüzü dışarı çıkarın ve sırt kaslarınızın kasıldığını hissedin.","Bandı yavaşça yukarı bırakarak başlangıç noktasına dönün."],"r":"3 set x 20 sn (maksimum hız)","e":"Direnç bandı","i":"Yüksek hızlarda kanat (lat) kası katılımını ve çekiş verimini artırır.","v":"https://www.youtube.com/watch?v=PNZKbQJuK5A"},{"b":"General","n":"Snap Down","s":["Ayak parmak uçlarınızda yükselin ve kollarınızı başınızın üzerine kaldırın.","Hızlı bir hareketle kollarınızı aşağı savururken kalçanızı geriye atıp yarım squat pozisyonuna inin.","İniş anında vücudunuzun tamamen sabitlenmesini sağlayın.","Dengeyi bozmadan bir saniye bekleyip tekrar yükselin."],"r":"3 set x 6 tekrar","e":"Ekipmansız","i":"Çıkışlarda ve dönüşlerde kuvvet kontrolü ve stabilite sağlar.","v":"https://www.youtube.com/watch?v=dbMpZc7HVVQ"},{"b":"General","n":"Single Leg Calf Raise","s":["Bir basamağın ucuna tek ayağınızın ön kısmıyla basın.","Topuğunuzu aşağı doğru sarkıtarak baldır kasınızı esnetin.","Ardından parmak ucunuzda mümkün olduğunca yukarı yükselin.","Hareketin en üst noktasında bir saniye bekleyip yavaşça aşağı inin."],"r":"3 x 12 tekrar/bacak","e":"Ekipmansız veya dambıl","i":"Ayak bileği ve kalf gücünü artırarak çıkışlarda itiş sağlar.","v":"https://www.youtube.com/watch?v=dbMpZc7HVVQ"},{"b":"General","n":"Dead Stop Jump","s":["Ayaklarınızı omuz genişliğinde açın ve tam squat pozisyonuna inin.","Bu en alt noktada 1-2 saniye tamamen hareketsiz bekleyin (dead stop).","Kollarınızı hızla yukarı savururken bacaklarınızın patlayıcı gücüyle yükseğe zıplayın.","Yere yumuşak bir şekilde inin ve her tekrara durarak başlayın."],"r":"3 set x 6 tekrar","e":"Ekipmansız","i":"Çıkış bloğundan patlayıcı şekilde ayrılma kuvvetini geliştirir.","v":"https://www.youtube.com/watch?v=dbMpZc7HVVQ"},{"b":"General","n":"Kuvvet Emme","s":["Bir bench veya kutunun üzerine çıkın.","Tek ayağınızla aşağı doğru adım atın ve yere değdiğiniz anda tek bacak üzerinde squat yaparak donun.","Amacınız inişteki sarsıntıyı (momentumu) kaslarınızla tamamen soğurmak.","Vücudunuzun yalpalamasına izin vermeden 1-2 saniye bekleyin."],"r":"3 set x 8 tekrar","e":"Bench","i":"Takla dönüşlerinde duvara yaklaşırken kuvveti kontrol etmeyi sağlar.","v":"https://www.youtube.com/watch?v=89WjR73Ur2E"},{"b":"General","n":"Plank Leg Lifts","s":["Dirsekleriniz üzerinde standart plank pozisyonuna geçin.","Gövdenizi ve kalçanızı hiç oynatmadan, bir bacağınızı havaya kaldırın.","Bacağınızı kaldırırken belinizin çukurlaşmamasına dikkat edin.","Yavaşça indirin ve diğer bacağa geçin."],"r":"3 x 12 tekrar/taraf","e":"Ekipmansız","i":"Core stabilitesi ve su içindeki vücut pozisyonu kontrolü.","v":"https://www.youtube.com/watch?v=8ygx9vnB4ec"},{"b":"General","n":"Single Arm Cuban Press","s":["Hafif bir ağırlığı tek elinize alın. Kolunuzu yan tarafa, omuz hizasında açın.","Dirsek pozisyonunu sabitleyerek ön kolunuzu yukarı döndürün.","Ağırlığı kontrollüce başınızın üzerine doğru presleyin.","Ardından dirseğinizi aşağı çekerek tekrar başlangıça getirin."],"r":"3 x 6 tekrar/taraf","e":"Dambıl (isteğe bağlı)","i":"Omuz kaslarını güçlendirir ve hareket açıklığını artırır.","v":"https://www.youtube.com/watch?v=8ygx9vnB4ec"},{"b":"General","n":"T-Reach Pushup","s":["Şınavın aşağı iniş fazında göğsünüz yere yaklaştığında kollarınızı yanlara dümdüz açın.","Ellerinizi tekrar göğüs yanına çekin ve kendinizi yukarı itin.","Bu varyasyon, göğüs ve omuz mobilitesi ile patlayıcı itiş gücünü birleştirir.","Hareket boyunca vücudun dümdüz bir çizgi halinde kalmasını sağlayın."],"r":"3 x 12 tekrar","e":"Ekipmansız","i":"İtme kuvveti, omuz ve üst vücut gücü.","v":"https://www.youtube.com/watch?v=8ygx9vnB4ec"},{"b":"General","n":"Single Leg RDL","s":["Bir bacağınız üzerinde hafif bükülü şekilde durun.","Sırtınızı dümdüz tutarak kalçanızdan öne doğru eğilin ve serbest bacağınızı arkaya uzatın.","Vücudunuz yere paralel bir T şekli alana kadar devam edin.","Kalçanızı sıkarak başlangıca dönün."],"r":"3 x 6 tekrar/taraf","e":"Ekipmansız","i":"Ayak vuruşu gücü ve hamstring esnekliği.","v":"https://www.youtube.com/watch?v=8ygx9vnB4ec"},{"b":"General","n":"Internal & External Rotations","s":["Bir direnç bandını dirsek hizanızda bir yere sabitleyin.","Internal: Bandı yan taraftan gövdenize doğru çekin.","External: Bandı gövdenizden dışarı doğru açın.","Dirseğinizin vücudunuzla olan temasını asla kaybetmeyin."],"r":"3 x 10 tekrar; 3 raunt","e":"Direnç bandı","i":"Rotator manşet kaslarını güçlendirerek sakatlıkları önler.","v":"https://www.youtube.com/watch?v=frkjewih3PE"},{"b":"General","n":"Pallof Press (Diz Çökerek)","s":["Yere tek diz çökmüş pozisyonda yan durun.","Göğüs hizanızdaki direnç bandını iki elinizle tutun ve göğsünüzün tam ortasından ileriye doğru itin.","Bandın sizi yan tarafa çekme kuvvetine karşı core bölgenizle direnç gösterin.","Kollarınızı yavaşça göğsünüze geri getirin."],"r":"3 x 10 tekrar/taraf","e":"Direnç bandı","i":"Core stabilitesi ve su içindeki vücut duruşu.","v":"https://www.youtube.com/watch?v=frkjewih3PE"},{"b":"General","n":"Bant Çekme ve İtmeli Plank","s":["Bir direnç bandını önünüzde düşük bir seviyeye sabitleyin ve tek elinizle bandı tutarak plank pozisyonuna geçin.","Vücudunuzu baştan topuğa dümdüz tutun.","Bandı önce göğsünüze doğru çekin, ardından elinizi kalçanıza doğru arkaya itin.","Hareket boyunca sadece kolunuz hareket etmeli."],"r":"3 x 8 tekrar/taraf","e":"Direnç bandı","i":"Core stabilitesi ve kolun su altı süpürme hareketi.","v":"https://www.youtube.com/watch?v=x4uVcmXDSQg"},{"b":"General","n":"Copenhagen Yan Plank","s":["Yan plank pozisyonuna geçin ancak üstteki bacağınızı bir bench üzerine koyun.","Alttaki bacağınızı bench'in altında serbest bırakın.","Gövdenizi yerden kaldırarak düz bir hat oluşturun.","Kalçanızın aşağı düşmesine izin vermeden belirtilen süre boyunca bekleyin."],"r":"3 x 20-30 sn/taraf","e":"Bench","i":"İç bacak (adductor) kasları ve core stabilitesi.","v":"https://www.youtube.com/watch?v=x4uVcmXDSQg"},{"b":"General","n":"Lateral Band Woodchop","s":["Yan tarafınızdaki bir direğe bağlı direnç bandını iki elinizle tutun.","Hafif squat pozisyonu alın ve bandı gövdenizi döndürerek çapraz çekin.","Hareket sırasında kollarınız gergin, bakışlarınız bandın gittiği yönde olmalı.","Dönüşü kontrollü yaparak başlangıç noktasına dirence karşı koyarak dönün."],"r":"3 x 10 ritmik/taraf","e":"Direnç bandı","i":"Gövde rotasyon kontrolü ve dinamik core gücü.","v":"https://www.youtube.com/watch?v=x4uVcmXDSQg"},{"b":"General","n":"Bankta Ters Hiperextansiyon","s":["Bir bench üzerine yüzüstü yatın, kalça kemikleriniz bench'in ucunda kalsın.","Bacaklarınızı dümdüz aşağı sarkıtın.","Kalça ve alt sırt kaslarınızı kullanarak bacaklarınızı vücut hizanıza gelene kadar yukarı kaldırın.","En üst noktada kalçanızı 1-2 saniye sıkın ve kontrollü aşağı indirin."],"r":"3 x 10 tekrar","e":"Bench","i":"Omurgayı destekleyen sırt ve kalça kasları.","v":"https://www.youtube.com/watch?v=x4uVcmXDSQg"},{"b":"General","n":"Single Leg Hip Lift","s":["Sırt üstü yatın, bir ayağınızı yere basın, diğer dizinizi göğsünüze doğru çekip ellerinizle tutun.","Yerden destek alan topuğunuzla kalçanızı yukarı itin.","Kalçanızı havada tutarken kalça kasınızı iyice sıkın.","Belinizi bükmeden yavaşça aşağı indirin."],"r":"3 x 10 tekrar/taraf","e":"Ekipmansız","i":"Kalça, arka bacak ve bel kontrolü.","v":"https://www.youtube.com/watch?v=x4uVcmXDSQg"},{"b":"General","n":"Waiter Carry (Baş Üstü)","s":["Bir dambıl veya kettlebell'i tek elinizle başınızın üzerine kaldırın ve kolunuzu tamamen kilitleyin.","Omuz kemiğinizi aşağıda ve sabit tutun.","Karın kaslarınızı sıkarak vücudunuzun yanlara eğilmesini engelleyin ve dik bir duruşla yürüyün."],"r":"3 x 45 sn/taraf","e":"Dambıl veya kettlebell","i":"Baş üstü pozisyonda core stabilitesi.","v":"https://www.youtube.com/watch?v=x4uVcmXDSQg"},{"b":"General","n":"Omuz Dokunuşlu Plank","s":["Yüksek plank (şınav) pozisyonuna geçin, ayaklarınızı geniş açın.","Karın kaslarınızı sıkarak kalçanızın sallanmasını engelleyin.","Bir elinizi yerden kaldırıp çapraz omzunuza dokundurun ve yavaşça yere koyun.","Diğer elinizle hareketi tekrarlayın."],"r":"3 x 12 tekrar/taraf","e":"Ekipmansız","i":"Başlangıç seviyesi core stabilitesi.","v":"https://www.youtube.com/watch?v=0PtvIt47W4g"},{"b":"General","n":"Superman ve El Presi","s":["Yüzüstü uzanın ve kollarınızı başınızın üzerinde ileri uzatın.","Aynı anda göğsünüzü ve bacaklarınızı yerden kaldırın.","Ellerinizin avuç içlerini birbirine sertçe bastırırken omuz ve sırt kaslarınızı sıkın.","2-3 saniye sıkıp gevşeyin."],"r":"3 x 10 tekrar","e":"Ekipmansız","i":"Arka zincir kasları ve omuz aktivasyonu.","v":"https://www.youtube.com/watch?v=EWhj_Kya9kI"},{"b":"General","n":"Medball Rotasyonel Slam","s":["Tek diz çökmüş pozisyonda sağlık topunu yan tarafınızdaki kalçanızın yanında tutun.","Topu çaprazlama başınızın üzerine kaldırıp, vücudunuzu döndürerek diğer yanınızdaki yere sertçe fırlatın.","Topu yerden alırken core bölgenizdeki patlayıcı gücü kullanın."],"r":"3 x 8 tekrar/taraf","e":"Sağlık topu","i":"Patlayıcı güç ve lat kaslarının aktivasyonu.","v":"https://www.youtube.com/watch?v=EWhj_Kya9kI"},{"b":"General","n":"Hareketsiz Sıçrama (Skip)","s":["Dik durun ve olduğunuz yerde ritmik bir sıçrama başlatın.","Bir dizinizi 90 derece çekerken, zıt kolunuzu dirsekten bükülü şekilde ileri savurun.","Ayak parmak ucunda yaylanarak yere yumuşak basın ve seri bir şekilde bacak değiştirin."],"r":"3 x 25 sn","e":"Ekipmansız","i":"Genel atletizm ve zeminden güç alma yeteneği.","v":"https://www.youtube.com/watch?v=fza8D3KdCew"},{"b":"General","n":"Kalça Aktivasyonu (Half-Kneeling)","s":["Tek diz çökmüş pozisyonda durun.","Arkada kalan bacağınızın kalça kasını sertçe sıkın ve kalçanızı hafifçe öne itin.","Üst gövdenizi dik tutun; kalça fleksörlerinde derin bir esneme sağlar.","Esnemeyi hissederek 15-20 saniye bekleyin."],"r":"3 x 5 bekle x 10 sn/taraf","e":"Ekipmansız","i":"Kalça hareketliliğini artırarak beldeki gerginliği azaltır.","v":"https://www.youtube.com/watch?v=uRaL9_b0TmY"},{"b":"General","n":"Yan Plank Kalça İtişi","s":["Standart yan plank pozisyonuna geçin.","Kalçanızı yavaş ve kontrollü bir şekilde yere doğru indirin.","Karın kaslarınızı kullanarak tekrar başlangıçtaki düz çizgiye dönün."],"r":"3 x 10 tekrar/taraf","e":"Ekipmansız","i":"Bel çevresindeki kasları güçlendirir, vücut kontrolünü artırır.","v":"https://www.youtube.com/watch?v=uRaL9_b0TmY"},{"b":"General","n":"Quadruped Reach","s":["Eller omuz, dizler kalça hizasında dört ayak pozisyonuna geçin.","Bir elinizi öne veya hafif yana doğru, kolunuzu tam uzatarak uzatın.","Uzandığınız esnada kürek kemiğinizi omurganıza doğru yaklaştırarak aktif tutun.","Belinizin çökmesini engellemek için karın kaslarınızı sıkın."],"r":"3 x 10 tekrar/taraf","e":"Ekipmansız","i":"Baş üstü hareket aralığını geliştirir, beli korur.","v":"https://www.youtube.com/watch?v=P8xFfepHSi0"},{"b":"General","n":"Floor Slide","s":["Sırtüstü yere yatın, beliniz zemine tam temas etsin.","Kollarınızı yanlara açarak dirseklerinizi ve ellerinizin dışını yere yaslayın.","Teması hiç bozmadan kollarınızı başınızın üzerine doğru kaydırarak uzatın, sonra tekrar aşağı çekin."],"r":"3 x 10 yavaş tekrar","e":"Ekipmansız","i":"Baş üstü pozisyonlarda hareket kabiliyetini artırır.","v":"https://www.youtube.com/watch?v=P8xFfepHSi0"},{"b":"General","n":"Elbow Pinch","s":["Sırtüstü pozisyonda ellerinizi ensenizde veya başınızın yanında tutun.","Dirseklerinizi havada birbirine değecek şekilde öne getirin.","Ardından dirseklerinizi yere değene kadar geriye açın ve kürek kemiklerinizi sıkıştırın.","Yavaş, kontrollü tekrarlar yapın."],"r":"3 x 10 yavaş tekrar","e":"Ekipmansız","i":"Kürek kemiklerini mobilize ederek omuz sağlığını destekler.","v":"https://www.youtube.com/watch?v=P8xFfepHSi0"},{"b":"General","n":"Weighted Circles","s":["Sırtınızı ve omuzlarınızı bir duvara tamamen yaslayın.","Bir dambılı veya su şişesini iki elinizle göğüs hizanızda tutun.","Ağırlıkla havada küçük ve kontrollü daireler çizin (5 tekrar saat yönünde, 5 tekrar tersine).","Hareket sırasında sırtınızın veya omuzlarınızın duvarla olan temasını kesmeyin."],"r":"3 x 5 tekrar/yön","e":"Dambıl veya su şişesi","i":"Omuz stabilitesi ile kor bağını güçlendirir.","v":"https://www.youtube.com/watch?v=yB1DxzMYf44"},{"b":"General","n":"Desk Posture Fix","s":["Chin Tuck: Sırtınızı dikleştirin, çenenizi geriye çekerek kulaklarınızı omuz hizasına getirin.","Scapular Squeeze: Kürek kemiklerinizi aşağı ve birbirine doğru yaklaştırarak 3-5 saniye sıkın.","Thoracic Extension: Ellerinizi başınızın arkasına koyun ve üst sırtınızı geriye doğru hafifçe esnetin.","Hip Flexor Stretch: Tek diz üzerine çöküp kalçanızı hafifçe öne itin."],"r":"3 x 8 tekrar","e":"Ekipmansız","i":"Masa başı çalışan yüzücülerin omuz kapanıklığını düzeltir.","v":"https://www.youtube.com/watch?v=T7hILkeIZ18"},{"b":"General","n":"Alternatif Yüzme Çekişi (Sprint)","s":["Direnç bandını göğüs hizanıza sabitleyin ve hafifçe öne eğilerek yüzme pozisyonu alın.","Kollarınızı sırayla, sanki su içinde sprint atıyormuş gibi çok hızlı bir şekilde geriye çekin.","Dirseklerinizi yüksek tutmaya (high elbow catch) odaklanın.","Sudaki kol hızınızdan daha hızlı hareket etmeye çalışın."],"r":"3 x 10 tekrar / 30 sn; 3 raunt","e":"Direnç bandı","i":"Su içindeki kol devir hızını ve dinamik gücü geliştirir.","v":"https://www.youtube.com/watch?v=frkjewih3PE"},{"b":"General","n":"Farmer Carry","s":["İki elinize de ağır birer yük alın.","Omuzlarınızı geriye ve aşağıya yuvarlayın, kulaklarınızı omuzlarınızla aynı hizada tutun.","Karnınızı iyice sıkın ve belinizi bükmeden düz bir hatta kontrollü adımlarla yürüyün.","Yürüyüş sırasında ağırlıkların sağa sola sallanmasına izin vermeyin."],"r":"3 x 45 sn","e":"Dambıl","i":"Kor stabilitesi, kavrama ve ön kol gücü.","v":"https://www.youtube.com/watch?v=PDhScb7584U"},{"b":"General","n":"Waiter Carry (Tek El)","s":["Tek bir dambılı havaya kaldırın; bileğinizin dirseğinizle tam üst üste olduğundan emin olun.","Ağırlığı omzunuzun üzerinde, bir garsonun tepsi taşıması gibi dengeli tutun.","Vücudunuzun ağırlık olmayan tarafa doğru eğilmesini engellemek için yan karın kaslarınızı aktif kullanın.","Dik duruşunuzu bozmadan dengeli adımlarla yürüyün."],"r":"3 x 45 sn/taraf","e":"Dambıl","i":"Oblik kaslarını ve omuz gücünü geliştirir.","v":"https://www.youtube.com/watch?v=PDhScb7584U"},{"b":"General","n":"High-Low Carry","s":["Bir elinize dambılı alıp baş üzerine presleyin (kol kilitli), diğer elinizdeki dambılı yanınızda tutun.","Omuzlarınızı aktif ve kulaklardan uzak tutun.","Karın kaslarınızı sıkarak vücudun yanlara eğilmesini engelleyin.","Topuk-parmak ucu düzeninde yavaş adımlarla yürüyün."],"r":"3 x 45 sn","e":"Dambıl","i":"Maksimum kor aktivasyonu, omuz ve kavrama gücü sağlar.","v":"https://www.youtube.com/watch?v=PDhScb7584U"},{"b":"General","n":"Hip-Drive Push-up","s":["Standart şınav pozisyonunda kontrollüce aşağı inin.","Yukarı kalkarken kalçanızı geriye ve yukarı itin.","Kollarınız ve sırtınız dümdüz bir hat oluşturana kadar esneyin."],"r":"3 x 5 tekrar","e":"Ekipmansız","i":"Omuz stabilitesini ve baş üstü güç üretimini artırır.","v":"https://www.youtube.com/watch?v=1kDj-zVPraE"},{"b":"General","n":"Pallof Press (Ayakta)","s":["Direnç bandını yan hizanıza sabitleyin ve iki elinizle göğüs hizanızda tutun.","Çeyrek squat pozisyonuna geçin ve bandı tam karşıya doğru itin.","Bandın sizi yan tarafa çekme kuvvetine karşı direnerek gövdenizi hiç döndürmeyin.","Kollarınızı yavaşça göğsünüze geri getirin."],"r":"3 x 8 tekrar/taraf","e":"Direnç bandı","i":"Su içindeki rotasyonel sarsılmaları engellemeyi öğretir.","v":"https://www.youtube.com/watch?v=2RISdbbHyO0"},{"b":"General","n":"Anti-Rotation Plank Row","s":["Yüksek plank pozisyonuna geçin, bir elinizle dambıl veya direnç bandını tutun.","Vücudunuzu yere paralel ve kalçanızı sabit tutarak ağırlığı göğsünüze doğru çekin.","Hareket sırasında kalçanızın sağa sola dönmesine asla izin vermeyin."],"r":"3 x 12 tekrar/taraf","e":"Direnç bandı ve dambıl","i":"Su içindeki wiggle (sallanma) hareketini önler, rotasyon kontrolü sağlar.","v":"https://www.youtube.com/watch?v=sDSsuJNZvGU"},{"b":"General","n":"Band T-Y-I Çekişi","s":["Hafifçe öne eğilin veya yüzüstü uzanın.","Kollarınızı sırayla baş üzerinde (I), çapraz (Y) ve yanlara (T) doğru kaldırın.","Başparmaklarınızın yukarı bakması omuz sağlığı için önemlidir.","Her pozisyonda omuz bıçaklarınızı aktif olarak kullanın."],"r":"3 x 10 tekrar","e":"Direnç bandı","i":"Omuz stabilitesi ve destekleyici kasları güçlendirme.","v":"https://www.youtube.com/watch?v=frkjewih3PE"},{"b":"General","n":"Banded Shoulder Shrug","s":["Bir direnç bandını ayağınızın altına sabitleyin ve bandın ucunu eliniz belinizin arkasındayken tutun.","Omuz bıçağınızı yukarı ve kulak hizanıza doğru çekerek silkme hareketi yapın.","Tepe noktasında 1 saniye bekleyip omuzlarınızı yavaşça serbest bırakın."],"r":"3 x 12-15 tekrar/taraf","e":"Direnç bandı","i":"Omuz gerginliğini azaltarak overhead erişimi kolaylaştırır.","v":"https://www.youtube.com/watch?v=SDEYAxtKqXI"}];
+var WARMUPS={"FR":[{"id":"frw1","n":"Kol Çeviri","s":["Kolları yanlara aç, büyük daireler çiz.","30sn ileri, 30sn geri."],"r":"30sn ileri + 30sn geri","e":"Ekipmansız","i":"Omuz eklemini ısıtır."},{"id":"frw2","n":"Ankle ABCs (Isınma)","s":["Otur, bir ayağı havaya kaldır.","Sadece bilekten hareketle havada alfabe yaz."],"r":"Her ayak tüm alfabe","e":"Ekipmansız","i":"Ayak bileği mobilitesini ısıtır."},{"id":"frw3","n":"High Knees","s":["Dik dur, yerinde koş.","Dizleri 90° kalça hizasına çek.","Parmak ucunda hafifçe topraklan."],"r":"3 x 20sn","e":"Ekipmansız","i":"Koordinasyon ve kalp atışını yükseltir."},{"id":"frw4","n":"Kalça Fleksör Lunges","s":["Büyük adım öne at, arka diz yere yakın.","Gövde dik, karın sıkı."],"r":"2 x 8 tekrar/taraf","e":"Ekipmansız","i":"FR kick için kalça ön yüzünü açar."},{"id":"frw5","n":"Cord Squeeze (Isınma)","s":["Kolları önde omuz hizasında tut.","Kürek kemiklerini ortada birleştir."],"r":"2 x 10 yavaş","e":"Ekipmansız","i":"FR çekiş kaslarını uyandırır."},{"id":"frw6","n":"Baş ve Omuz Çevirme","s":["Başı yavaşça sağa-sola döndür.","Sonra omuzları büyük dairelerle çevir."],"r":"10 tekrar/yön","e":"Ekipmansız","i":"Boyun ve omuz kaslarını ısıtır."}],"BK":[{"id":"bkw1","n":"Ters Kol Çeviri","s":["Kolları yanda, BK çekişi simüle ederek geriye büyük daireler."],"r":"30sn ileri + 30sn geri","e":"Ekipmansız","i":"Arka omuz ve rotator cuff ısınır."},{"id":"bkw2","n":"Ankle Sit (BK Isınma)","s":["Dizlerin üzerine çök, ayak parmak uçları arkaya.","Kalçayı topuklara bırak."],"r":"3 x 20sn","e":"Ekipmansız","i":"BK ayak vuruşu için ayak bileği esnekliği."},{"id":"bkw3","n":"Torasik Rotasyon","s":["Yerde diz bükerek uzan, dizleri yana yatır.","BK gövde dönüşü için omurga mobilizasyonu."],"r":"3 x 10/taraf","e":"Ekipmansız","i":"BK gövde rotasyonu için omurga mobilizasyonu."},{"id":"bkw4","n":"Kedi-İnek Nefes","s":["Dört ayak, nefesle omurgayı büküp aç."],"r":"1-2 dk","e":"Ekipmansız","i":"BK spinal ekstansiyon için omurga ısınır."},{"id":"bkw5","n":"Omuz Çevirme","s":["Omuzları önce öne, sonra arkaya büyük dairelerle döndür."],"r":"10 tekrar/yön","e":"Ekipmansız","i":"BK arka omuz ve rotator cuff ısınır."},{"id":"bkw6","n":"High Knees (BK)","s":["Yerinde koş, dizleri göğse çek."],"r":"3 x 20sn","e":"Ekipmansız","i":"Koordinasyon, kalça ve kalp atışı yükselir."}],"BR":[{"id":"brw1","n":"Sumo Isınma","s":["Geniş duruş, ayak uçları dışa.","Hafif çömel ve geri dön."],"r":"2 x 10 tekrar","e":"Ekipmansız","i":"BR kalça açıklığı için iç uyluk ısınır."},{"id":"brw2","n":"Kalça Daireleri (BR)","s":["Ayakta, kalçayı büyük dairelerle döndür."],"r":"10 tekrar/yön","e":"Ekipmansız","i":"BR kick için kalça eklem mobilitesi açılır."},{"id":"brw3","n":"Kurbağa Esneme","s":["Yerde diz çök, dizleri yanlara aç.","İç uyluk gerginliğini hisset."],"r":"3 x 20sn","e":"Ekipmansız","i":"BR kick açıklığı için iç uyluk gerilir."},{"id":"brw4","n":"Ayak Bileği Çeviri","s":["Oturarak veya ayakta ayak bileğini çevir."],"r":"20 tekrar/yön/taraf","e":"Ekipmansız","i":"BR kick güç fazındaki dış dönüş için hazırlanır."},{"id":"brw5","n":"90/90 Hip Warm-Up","s":["Yere otur, dizleri 90° bük, ayakları genişçe aç.","Dizleri bir yöne silecekvari yatır."],"r":"10 tekrar/taraf","e":"Ekipmansız","i":"BR kalça eklem mobilitesi açılır."},{"id":"brw6","n":"Dinamik Kalça Fleksör","s":["Bir diz yerde, diğer ayak önde.","Kalçayı öne it, glute sık, sonra dizi göğse çek."],"r":"3 x 8/taraf","e":"Ekipmansız","i":"BR kick için kalça fleksörü dinamik ısınır."}],"FLY":[{"id":"flyw1","n":"Büyük Kol Çeviri","s":["İki kol aynı anda büyük daireler.","FLY simetri kaslarını ısıtır."],"r":"30sn ileri + 30sn geri","e":"Ekipmansız","i":"FLY kelebek kol simetri ısınması."},{"id":"flyw2","n":"Yıldız Sıçrama","s":["Çömel, patlayarak zıpla.","Havada kollar + bacaklar yıldız gibi açılır.","Yumuşak iniş, dizler bükük."],"r":"3 x 8 tekrar","e":"Ekipmansız","i":"FLY patlayıcı güç ve start hazırlığı."},{"id":"flyw3","n":"Kalça Dalgası","s":["Ayakta, göğüs-bel-kalça dalgası yapmaya çalış.","FLY undulation farkındalığını uyandırır."],"r":"2 x 30sn","e":"Ekipmansız","i":"FLY undulation hareketinin farkındalığı uyandırılır."},{"id":"flyw4","n":"Prone Floor Angel (Isınma)","s":["Yüzüstü uzan, kolları Y şeklinde uzat.","Kolları ve göğsü hafifçe kaldır, kürek kemiklerini sıkıştır."],"r":"2 x 8 yavaş","e":"Ekipmansız","i":"FLY için omuz açılımı ve kürek kemiği aktivasyonu."},{"id":"flyw5","n":"Ankle ABCs (FLY)","s":["Otur, bir ayağı havaya kaldır.","Sadece bilekten hareketle alfabe yaz."],"r":"Her ayak tüm alfabe","e":"Ekipmansız","i":"FLY kick için ayak bileği mobilitesi açılır."},{"id":"flyw6","n":"İp Atlama / Ritimli Sıçrama","s":["Ritmik atlama, FLY kalp hazırlığı.","Koordinasyon ve ritim bilinci."],"r":"3 x 30sn","e":"Ekipmansız","i":"FLY kalp-damar hazırlığı ve ritim bilinci."}]};
+var COOLDOWNS=[{"id":"cd1","n":"Wall Slide","s":["Sırtı, kalçayı ve başı duvara yasla.","Kolları W şekli oluştururken duvara yasla.","Teması bozmadan kolları yukarı kayıp I pozisyonuna getir."],"r":"3 x 8 tekrar","e":"Duvar","i":"Streamline pozisyonunda bel açılmasını önler.","v":"https://www.youtube.com/watch?v=fV8xoPZf0V8"},{"id":"cd2","n":"Wrist Release","s":["Kolu ileri uzat.","Diğer elle parmakları nazikçe kendine doğru çek.","Bileğin üst ve alt kısımlarını esnet."],"r":"8 nefes/taraf","e":"Ekipmansız","i":"El bileği ve ön kol gerginliğini azaltır.","v":"https://www.youtube.com/watch?v=jDDoz4La1eE"},{"id":"cd3","n":"Kalça Daireleri","s":["Emekleme pozisyonu.","Bir dizi yerden kaldırıp kalçadan geniş daireler çiz.","Her iki yön, her iki taraf."],"r":"8 tekrar/yön/taraf","e":"Ekipmansız","i":"Kalça ve ayak bileği hareketliliğini geliştirir.","v":"https://www.youtube.com/watch?v=jDDoz4La1eE"},{"id":"cd4","n":"Çapraz Kanat Esnetme","s":["Bir kolu göğüs önünden çapraz tarafa uzat.","Diğer elle dirseği tutup gövdeye doğru hafifçe çek."],"r":"8 derin nefes/taraf","e":"Ekipmansız","i":"Kanat (lat) kaslarındaki gerginliği azaltır.","v":"https://www.youtube.com/watch?v=jDDoz4La1eE"},{"id":"cd5","n":"Oturarak Gövde Rotasyonu","s":["Bacaklar önde düz, yere otur.","Bir dizi büküp diğerinin üzerinden dışarı koy.","Gövdeyi o tarafa döndürerek arkaya bak."],"r":"8 tekrar/taraf","e":"Ekipmansız","i":"Omurga esnekliğini artırır.","v":"https://www.youtube.com/watch?v=jDDoz4La1eE"},{"id":"cd6","n":"Kalça Crossover","s":["Sırtüstü yat, dizler bükülü.","Kolları yanlara aç, denge kur.","Dizleri bitişik halde sağa-sola yatır."],"r":"8 nefes/taraf","e":"Ekipmansız","i":"Kalça, bel ve omuzlardaki gerginliği çözer.","v":"https://www.youtube.com/watch?v=jDDoz4La1eE"}];
+
+var DAYS=[{id:'FR',label:'Serbest',e:'🔵',c:'#0077B6'},{id:'BK',label:'Sırt',e:'🟣',c:'#7B2D8B'},{id:'BR',label:'Kurbağa',e:'🟢',c:'#065F46'},{id:'FLY',label:'Kelebek',e:'🔴',c:'#BE123C'}];
+var EQ_CATS=[{id:'none',label:'Ekipmansız',icon:'🏃'},{id:'band',label:'Direnç Bandı',icon:'🎀'},{id:'ball',label:'Pilates Topu',icon:'🏐'},{id:'weight',label:'Dambıl/KB',icon:'🏋️'},{id:'bar',label:'Barfiks',icon:'💪'},{id:'bench',label:'Bench/Sehpa',icon:'🪑'},{id:'med',label:'Sağlık Topu',icon:'🎯'},{id:'machine',label:'Makine',icon:'⚙️'}];
+var curDay='FR';
+var activeEQ={none:true,band:true,ball:true,weight:true,bar:true,bench:true,med:true,machine:true};
+var selMap={};
+var openMap={};
+
+function dayObj(){for(var i=0;i<DAYS.length;i++)if(DAYS[i].id===curDay)return DAYS[i];return DAYS[0];}
+function dayColor(){return dayObj().c;}
+
+function normEq(e){
+  if(!e)return['none'];
+  var s=e.toLowerCase(),r=[];
+  if(s==='yok'||s.indexOf('vücut')>=0||s.indexOf('ekipmansız')>=0||s.indexOf('gerekti')>=0)r.push('none');
+  if(s.indexOf('bant')>=0||s.indexOf('band')>=0)r.push('band');
+  if(s.indexOf('pilates')>=0||s.indexOf('physioball')>=0)r.push('ball');
+  if(s.indexOf('dambıl')>=0||s.indexOf('kettlebell')>=0||s.indexOf('şişe')>=0)r.push('weight');
+  if(s.indexOf('barfiks')>=0)r.push('bar');
+  if(s.indexOf('bench')>=0||s.indexOf('bank')>=0||s.indexOf('sehpa')>=0||s.indexOf('basamak')>=0)r.push('bench');
+  if(s.indexOf('sağlık topu')>=0&&r.indexOf('ball')<0)r.push('med');
+  if(s.indexOf('makine')>=0||s.indexOf('kablo')>=0)r.push('machine');
+  if(s.indexOf('duvar')>=0)r.push('none');
+  if(r.length===0)r.push('none');
+  var u=[];for(var i=0;i<r.length;i++)if(u.indexOf(r[i])<0)u.push(r[i]);
+  return u;
+}
+function isAvail(eq){var cats=normEq(eq);for(var i=0;i<cats.length;i++)if(activeEQ[cats[i]])return true;return false;}
+function suggestReps(r,n){
+  if(r&&r.toLowerCase().indexOf('belirtilmemiş')<0&&r.trim())return r;
+  var nm=n.toLowerCase();
+  if(nm.indexOf('hang')>=0||nm.indexOf('plank')>=0||nm.indexOf('hold')>=0)return'3 x 20-30 sn';
+  if(nm.indexOf('abcs')>=0)return'Her ayak tüm alfabe';
+  if(nm.indexOf('jump')>=0||nm.indexOf('box')>=0)return'3 x 6 tekrar';
+  if(nm.indexOf('carry')>=0)return'3 x 40 sn';
+  return'3 x 10-12 tekrar';
+}
+function eqName(id){var m={none:'Ekipmansız',band:'Direnç Bandı',ball:'Pilates Topu',weight:'Dambıl/KB',bar:'Barfiks',bench:'Bench/Sehpa',med:'Sağlık Topu',machine:'Makine'};return m[id]||id;}
+
+function selKey(sec){return curDay+'_'+sec;}
+function getSel(sec){var k=selKey(sec);if(!selMap[k])selMap[k]={};return selMap[k];}
+function isSel(sec,id){return!!getSel(sec)[id];}
+
+function svgIcon(type,c){
+  var s='stroke="'+c+'" stroke-width="2.2" fill="none" stroke-linecap="round"';
+  var b='stroke="#00B4D8" stroke-width="2.5" fill="none" stroke-linecap="round"';
+  var arr='<line x1="88" y1="48" x2="102" y2="48" stroke="#CBD5E1" stroke-width="1.5"/><polygon points="100,44 108,48 100,52" fill="#CBD5E1"/>';
+  var lbl='<text x="44" y="10" font-size="7" fill="#94A3B8" text-anchor="middle">Başlangıç</text><text x="165" y="10" font-size="7" fill="#94A3B8" text-anchor="middle">Hareket</text>';
+  if(type==='prone')return'<svg viewBox="0 0 220 80">'+lbl+arr+'<ellipse cx="38" cy="50" rx="30" ry="8" '+s+' stroke-width="2.5"/><circle cx="68" cy="40" r="7" '+s+'/>'+
+    '<ellipse cx="155" cy="50" rx="30" ry="8" '+s+' stroke-width="2.5"/><circle cx="185" cy="40" r="7" '+s+'/>'+
+    '<line x1="124" y1="43" x2="106" y2="28" '+b+'/><circle cx="106" cy="28" r="3.5" fill="#00B4D8"/>'+
+    '<line x1="124" y1="57" x2="106" y2="68" '+b+'/><circle cx="106" cy="68" r="3.5" fill="#00B4D8"/></svg>';
+  if(type==='supine')return'<svg viewBox="0 0 220 80">'+lbl+arr+
+    '<circle cx="10" cy="38" r="7" '+s+'/>'+
+    '<line x1="17" y1="43" x2="72" y2="52" '+s+' stroke-width="2.5"/>'+
+    '<line x1="50" y1="49" x2="42" y2="32" '+s+'/>'+
+    '<line x1="50" y1="49" x2="60" y2="34" '+s+'/>'+
+    '<circle cx="120" cy="38" r="7" '+s+'/>'+
+    '<line x1="127" y1="43" x2="182" y2="52" '+s+' stroke-width="2.5"/>'+
+    '<line x1="162" y1="49" x2="145" y2="28" '+b+'/><circle cx="145" cy="28" r="3.5" fill="#00B4D8"/>'+
+    '<line x1="168" y1="50" x2="178" y2="28" '+b+'/><circle cx="178" cy="28" r="3.5" fill="#00B4D8"/></svg>';
+  if(type==='squat')return'<svg viewBox="0 0 220 88">'+lbl+arr+
+    '<circle cx="44" cy="16" r="7" '+s+'/>'+
+    '<line x1="44" y1="23" x2="44" y2="48" '+s+'/>'+
+    '<line x1="44" y1="32" x2="28" y2="42" '+s+'/>'+
+    '<line x1="44" y1="32" x2="60" y2="42" '+s+'/>'+
+    '<line x1="44" y1="48" x2="34" y2="68" '+s+'/>'+
+    '<line x1="44" y1="48" x2="54" y2="68" '+s+'/>'+
+    '<circle cx="165" cy="22" r="7" '+s+'/>'+
+    '<line x1="165" y1="29" x2="163" y2="52" '+s+'/>'+
+    '<line x1="163" y1="40" x2="147" y2="46" '+s+'/>'+
+    '<line x1="163" y1="40" x2="179" y2="46" '+s+'/>'+
+    '<line x1="163" y1="52" x2="144" y2="70" '+s+'/>'+
+    '<line x1="163" y1="52" x2="175" y2="70" '+s+'/>'+
+    '<text x="163" y="48" font-size="14" fill="#00B4D8" text-anchor="middle">↓</text></svg>';
+  if(type==='bridge')return'<svg viewBox="0 0 220 85">'+lbl+arr+
+    '<circle cx="10" cy="28" r="7" '+s+'/>'+
+    '<line x1="16" y1="34" x2="55" y2="58" '+s+' stroke-width="2.5"/>'+
+    '<line x1="55" y1="58" x2="62" y2="75" '+s+'/>'+
+    '<line x1="16" y1="34" x2="8" y2="52" '+s+'/>'+
+    '<line x1="16" y1="34" x2="24" y2="50" '+s+'/>'+
+    '<circle cx="120" cy="28" r="7" '+s+'/>'+
+    '<line x1="126" y1="34" x2="150" y2="20" '+b+' stroke-width="2.5"/>'+
+    '<line x1="150" y1="20" x2="178" y2="44" '+b+' stroke-width="2.5"/>'+
+    '<line x1="178" y1="44" x2="185" y2="65" '+s+'/>'+
+    '<line x1="126" y1="34" x2="116" y2="52" '+s+'/>'+
+    '<text x="150" y="15" font-size="9" fill="#00B4D8" text-anchor="middle">↑</text></svg>';
+  if(type==='fourpt')return'<svg viewBox="0 0 220 88">'+lbl+arr+
+    '<circle cx="75" cy="36" r="7" '+s+'/>'+
+    '<line x1="20" y1="54" x2="68" y2="54" '+s+' stroke-width="2.5"/>'+
+    '<line x1="28" y1="54" x2="28" y2="72" '+s+'/>'+
+    '<line x1="60" y1="54" x2="60" y2="72" '+s+'/>'+
+    '<circle cx="185" cy="36" r="7" '+s+'/>'+
+    '<line x1="130" y1="54" x2="178" y2="54" '+s+' stroke-width="2.5"/>'+
+    '<line x1="138" y1="54" x2="138" y2="72" '+s+'/>'+
+    '<line x1="170" y1="54" x2="170" y2="72" '+s+'/>'+
+    '<line x1="138" y1="54" x2="114" y2="44" '+b+'/><circle cx="114" cy="44" r="3.5" fill="#00B4D8"/>'+
+    '<line x1="170" y1="54" x2="202" y2="44" '+b+'/><circle cx="202" cy="44" r="3.5" fill="#00B4D8"/></svg>';
+  if(type==='hang')return'<svg viewBox="0 0 220 95">'+lbl+arr+
+    '<circle cx="44" cy="18" r="7" '+s+'/>'+
+    '<line x1="44" y1="25" x2="44" y2="58" '+s+'/>'+
+    '<line x1="44" y1="38" x2="28" y2="48" '+s+'/>'+
+    '<line x1="44" y1="38" x2="60" y2="48" '+s+'/>'+
+    '<line x1="44" y1="58" x2="35" y2="76" '+s+'/>'+
+    '<line x1="44" y1="58" x2="53" y2="76" '+s+'/>'+
+    '<rect x="128" y="12" width="64" height="6" rx="3" fill="#94A3B8"/>'+
+    '<line x1="154" y1="18" x2="154" y2="36" '+s+'/>'+
+    '<line x1="178" y1="18" x2="178" y2="36" '+s+'/>'+
+    '<circle cx="165" cy="44" r="7" '+s+'/>'+
+    '<line x1="165" y1="51" x2="165" y2="75" '+s+'/>'+
+    '<line x1="165" y1="60" x2="148" y2="70" '+s+'/>'+
+    '<line x1="165" y1="60" x2="182" y2="70" '+s+'/>'+
+    '<line x1="165" y1="75" x2="157" y2="88" '+s+'/>'+
+    '<line x1="165" y1="75" x2="173" y2="88" '+s+'/>'+
+    '</svg>';
+  if(type==='plank')return'<svg viewBox="0 0 220 75">'+lbl+arr+
+    '<line x1="8" y1="48" x2="76" y2="48" '+s+' stroke-width="3"/>'+
+    '<circle cx="78" cy="40" r="7" '+s+'/>'+
+    '<line x1="20" y1="48" x2="20" y2="62" '+s+'/>'+
+    '<line x1="55" y1="48" x2="55" y2="62" '+s+'/>'+
+    '<line x1="118" y1="48" x2="186" y2="48" '+s+' stroke-width="3"/>'+
+    '<circle cx="188" cy="40" r="7" '+s+'/>'+
+    '<line x1="130" y1="48" x2="130" y2="62" '+s+'/>'+
+    '<line x1="165" y1="48" x2="165" y2="62" '+s+'/>'+
+    '<line x1="165" y1="48" x2="165" y2="30" '+b+' stroke-width="2.5"/>'+
+    '<text x="165" y="27" font-size="9" fill="#00B4D8" text-anchor="middle">↑</text></svg>';
+  return'<svg viewBox="0 0 220 90">'+lbl+arr+
+    '<circle cx="44" cy="16" r="7" '+s+'/>'+
+    '<line x1="44" y1="23" x2="44" y2="58" '+s+'/>'+
+    '<line x1="44" y1="34" x2="28" y2="44" '+s+'/>'+
+    '<line x1="44" y1="34" x2="60" y2="44" '+s+'/>'+
+    '<line x1="44" y1="58" x2="35" y2="76" '+s+'/>'+
+    '<line x1="44" y1="58" x2="53" y2="76" '+s+'/>'+
+    '<circle cx="165" cy="16" r="7" '+s+'/>'+
+    '<line x1="165" y1="23" x2="165" y2="58" '+s+'/>'+
+    '<line x1="165" y1="34" x2="142" y2="24" '+b+'/><circle cx="142" cy="24" r="3.5" fill="#00B4D8"/>'+
+    '<line x1="165" y1="34" x2="188" y2="24" '+b+'/><circle cx="188" cy="24" r="3.5" fill="#00B4D8"/>'+
+    '<line x1="165" y1="58" x2="156" y2="76" '+s+'/>'+
+    '<line x1="165" y1="58" x2="174" y2="76" '+s+'/>'+
+    '</svg>';
+}
+
+function getType(n){
+  var nm=n.toLowerCase();
+  if(nm.indexOf('plank')>=0&&nm.indexOf('reverse')<0)return'plank';
+  if(nm.indexOf('bridge')>=0||nm.indexOf('hip lift')>=0||nm.indexOf('glute bridge')>=0)return'bridge';
+  if(nm.indexOf('superman')>=0||nm.indexOf('prone')>=0||nm.indexOf('back extension')>=0||nm.indexOf('hyperext')>=0||nm.indexOf('floor angel')>=0||nm.indexOf('flutter')>=0)return'prone';
+  if(nm.indexOf('dead bug')>=0||nm.indexOf('leg raise')>=0||nm.indexOf('leg extension')>=0||nm.indexOf('v-up')>=0||nm.indexOf('sit-up')>=0)return'supine';
+  if(nm.indexOf('squat')>=0||nm.indexOf('goblet')>=0||nm.indexOf('calf raise')>=0)return'squat';
+  if(nm.indexOf('bird dog')>=0||nm.indexOf('quadruped')>=0||nm.indexOf('bear plank')>=0||nm.indexOf('bear crawl')>=0)return'fourpt';
+  if(nm.indexOf('hang')>=0||nm.indexOf('pull-up')>=0||nm.indexOf('pull-down')>=0||nm.indexOf('pull down')>=0)return'hang';
+  return'standing';
+}
+
+// Build DOM using createElement — no innerHTML injection for JS
+function el(tag,props,children){
+  var e=document.createElement(tag);
+  if(props)for(var k in props){
+    if(k==='style')for(var sk in props[k])e.style[sk]=props[k][sk];
+    else if(k==='cls')e.className=props[k];
+    else if(k==='txt')e.textContent=props[k];
+    else e.setAttribute(k,props[k]);
+  }
+  if(children)for(var i=0;i<children.length;i++)if(children[i])e.appendChild(children[i]);
+  return e;
+}
+function txt(s){return document.createTextNode(s);}
+
+function makeCard(ex, sec, color){
+  var id = ex.id||ex.n;
+  var sel = isSel(sec, id);
+  var opened = !!openMap[id];
+  var avail = isAvail(ex.e||'');
+  var reps = suggestReps(ex.r||'', ex.n);
+  var cats = normEq(ex.e||'');
+  var eqParts = [];
+  for(var i=0;i<cats.length;i++){
+    if(cats[i]!=='none') eqParts.push(eqName(cats[i]));
+    else if(cats.length===1) eqParts.push('Ekipmansız');
+  }
+  var type = getType(ex.n);
+  var icon = svgIcon(type, color);
+
+  var card = document.createElement('div');
+  card.className = 'card' + (sel?' sel':'') + (avail?'':' dim');
+  if(sel) card.style.borderColor = color;
+
+  // Top: name + checkbox — click to select
+  var top = document.createElement('div');
+  top.className = 'card-top';
+  top.setAttribute('data-sec', sec);
+  top.setAttribute('data-id', id);
+  top.addEventListener('click', function(){
+    var s=this.getAttribute('data-sec'), i=this.getAttribute('data-id');
+    var sel2=getSel(s); sel2[i]=!sel2[i]; render();
+  });
+  var nameDiv = document.createElement('div');
+  nameDiv.className = 'card-name';
+  nameDiv.textContent = ex.n;
+  var chk = document.createElement('div');
+  chk.className = 'card-check' + (sel?' on':'');
+  if(sel){chk.style.background=color;chk.style.borderColor=color;}
+  chk.textContent = sel ? '✓' : '';
+  top.appendChild(nameDiv);
+  top.appendChild(chk);
+  card.appendChild(top);
+
+  // Illustration
+  var illu = document.createElement('div');
+  illu.className = 'card-illu';
+  illu.setAttribute('data-id', id);
+  illu.innerHTML = icon;
+  illu.addEventListener('click', function(){
+    var i=this.getAttribute('data-id');
+    openMap[i]=!openMap[i]; render();
+  });
+  card.appendChild(illu);
+
+  // Body
+  var body = document.createElement('div');
+  body.className = 'card-body';
+  body.setAttribute('data-id', id);
+  body.addEventListener('click', function(){
+    var i=this.getAttribute('data-id');
+    openMap[i]=!openMap[i]; render();
+  });
+  var imp = document.createElement('div');
+  imp.className = 'card-imp';
+  imp.textContent = ex.i || '';
+  var setsEl = document.createElement('div');
+  setsEl.className = 'card-sets';
+  setsEl.style.background = color;
+  setsEl.textContent = reps;
+  body.appendChild(imp);
+  body.appendChild(setsEl);
+  if(eqParts.length){
+    var eq = document.createElement('div');
+    eq.className = 'card-eq';
+    eq.textContent = '🔧 ' + eqParts.join(', ');
+    body.appendChild(eq);
+  }
+  var hint = document.createElement('div');
+  hint.className = 'card-hint';
+  hint.textContent = opened ? '▲ Kapat' : '▼ Detay';
+  body.appendChild(hint);
+  card.appendChild(body);
+
+  // Detail panel
+  if(opened){
+    var detail = document.createElement('div');
+    detail.className = 'card-detail';
+    var steps = ex.s || [];
+    for(var j=0;j<steps.length;j++){
+      var step = document.createElement('div');
+      step.className = 'step';
+      step.textContent = steps[j];
+      detail.appendChild(step);
+    }
+    if(ex.v){
+      var yt = document.createElement('a');
+      yt.href = ex.v;
+      yt.target = '_blank';
+      yt.className = 'yt-btn';
+      yt.textContent = '▶ YouTube\'da İzle';
+      detail.appendChild(yt);
+    }
+    var closeBtn = document.createElement('div');
+    closeBtn.className = 'close-btn';
+    closeBtn.textContent = '✕ Kapat';
+    closeBtn.setAttribute('data-id', id);
+    closeBtn.addEventListener('click', function(){
+      var i=this.getAttribute('data-id');
+      openMap[i]=false; render();
+    });
+    detail.appendChild(closeBtn);
+    card.appendChild(detail);
+  }
+  return card;
+}
+
+function getExArr(sec){
+  if(sec==='warm') return WARMUPS[curDay]||[];
+  if(sec==='cool') return COOLDOWNS;
+  if(sec==='gen') return EX.filter(function(e){return e.b==='General';});
+  return EX.filter(function(e){return e.b===curDay;});
+}
+
+function makeSection(title, icon, sec, exArr, hdrBg, secColor, fixed){
+  var selObj=getSel(sec), selCount=0;
+  for(var k in selObj) if(selObj[k]) selCount++;
+
+  var sorted = exArr.slice();
+  if(!fixed){
+    sorted.sort(function(a,b){
+      return (isSel(sec,b.id||b.n)?1:0)-(isSel(sec,a.id||a.n)?1:0);
+    });
+  }
+
+  var wrap = document.createElement('div');
+  wrap.className = 'sec';
+
+  var hdr = document.createElement('div');
+  hdr.className = 'sec-hdr';
+  hdr.style.background = hdrBg;
+  hdr.style.borderLeftColor = secColor;
+  var titleEl = document.createElement('div');
+  titleEl.className = 'sec-title';
+  titleEl.style.color = secColor;
+  titleEl.textContent = icon + ' ' + title;
+  var badge = document.createElement('div');
+  badge.className = 'sec-badge';
+  badge.style.background = secColor;
+  badge.textContent = fixed ? 'Sabit' : 'Seçimlik';
+  hdr.appendChild(titleEl);
+  hdr.appendChild(badge);
+  wrap.appendChild(hdr);
+
+  if(!fixed){
+    var bar = document.createElement('div');
+    bar.className = 'sec-bar';
+    var btnAll = document.createElement('button');
+    btnAll.className = 'btn';
+    btnAll.style.background = secColor;
+    btnAll.style.color = '#fff';
+    btnAll.textContent = 'Tümünü Seç';
+    btnAll.setAttribute('data-sec', sec);
+    btnAll.addEventListener('click', function(){
+      var s=this.getAttribute('data-sec');
+      var arr=getExArr(s), sel2=getSel(s);
+      for(var i=0;i<arr.length;i++) if(isAvail(arr[i].e||'')) sel2[arr[i].id||arr[i].n]=true;
+      render();
+    });
+    var btnClr = document.createElement('button');
+    btnClr.className = 'btn';
+    btnClr.style.background = '#F1F5F9';
+    btnClr.style.color = '#64748B';
+    btnClr.textContent = 'Temizle';
+    btnClr.setAttribute('data-sec', sec);
+    btnClr.addEventListener('click', function(){
+      var s=this.getAttribute('data-sec');
+      selMap[selKey2(s)]={};render();
+    });
+    var info = document.createElement('span');
+    info.className = 'sel-info';
+    info.style.color = secColor;
+    info.textContent = selCount > 0 ? selCount + ' seçili · ~'+(selCount*4)+'dk' : '0 seçili';
+    bar.appendChild(btnAll); bar.appendChild(btnClr); bar.appendChild(info);
+    wrap.appendChild(bar);
+  }
+
+  var grid = document.createElement('div');
+  grid.className = 'grid';
+  for(var i=0;i<sorted.length;i++) grid.appendChild(makeCard(sorted[i], sec, secColor));
+  wrap.appendChild(grid);
+  return wrap;
+}
+
+function selKey2(sec){return curDay+'_'+sec;}
+
+function render(){
+  var D=dayObj(), col=D.c;
+
+  // Header
+  var hdr=document.getElementById('hdr');
+  if(hdr) hdr.style.background='linear-gradient(135deg,#0A1628,'+col+')';
+
+  // Ticker
+  var ticker=document.getElementById('ticker');
+  if(ticker) ticker.style.background='linear-gradient(135deg,#0A1628,'+col+')';
+  var genSel=getSel('gen'), specSel=getSel('spec'), gn=0, sn=0;
+  for(var k in genSel) if(genSel[k]) gn++;
+  for(var k in specSel) if(specSel[k]) sn++;
+  var total=10+gn*4+sn*4+8;
+  var tn=document.getElementById('ticker-n');
+  if(tn) tn.textContent=total+' dk';
+  var tp=document.getElementById('ticker-parts');
+  if(tp) tp.innerHTML='<span class="ticker-part">🔥 Isınma: 10dk</span><span class="ticker-part">💪 Genel: '+(gn*4)+'dk</span><span class="ticker-part">🏊 Branş: '+(sn*4)+'dk</span><span class="ticker-part">❄️ Soğuma: 8dk</span>';
+
+  // Tabs
+  var tabs=document.getElementById('tabs');
+  if(tabs){
+    while(tabs.firstChild) tabs.removeChild(tabs.firstChild);
+    for(var i=0;i<DAYS.length;i++){
+      var d=DAYS[i];
+      var btn=document.createElement('button');
+      btn.className='tab'+(d.id===curDay?' active':'');
+      if(d.id===curDay){btn.style.background='#fff';btn.style.color='#0A1628';}
+      btn.innerHTML=d.e+'<br>'+d.label;
+      btn.setAttribute('data-day',d.id);
+      btn.addEventListener('click',function(){curDay=this.getAttribute('data-day');render();});
+      tabs.appendChild(btn);
+    }
+  }
+
+  // EQ chips
+  var ec=document.getElementById('eq-chips');
+  if(ec){
+    while(ec.firstChild) ec.removeChild(ec.firstChild);
+    for(var i=0;i<EQ_CATS.length;i++){
+      var eq=EQ_CATS[i];
+      var chip=document.createElement('div');
+      chip.className='chip'+(activeEQ[eq.id]?' on':'');
+      if(activeEQ[eq.id]){chip.style.background=col;chip.style.borderColor=col;}
+      chip.textContent=eq.icon+' '+eq.label;
+      chip.setAttribute('data-eq',eq.id);
+      chip.addEventListener('click',function(){
+        var id=this.getAttribute('data-eq');
+        activeEQ[id]=!activeEQ[id];render();
+      });
+      ec.appendChild(chip);
+    }
+  }
+
+  // Main sections
+  var main=document.getElementById('main');
+  if(!main) return;
+  while(main.firstChild) main.removeChild(main.firstChild);
+  main.appendChild(makeSection('ISINMA','🔥','warm',getExArr('warm'),'#FFFBEB','#D97706',true));
+  main.appendChild(makeSection('GENEL GÜÇ & CORE','💪','gen',getExArr('gen'),'#F5F3FF','#7C3AED',false));
+  main.appendChild(makeSection(D.label.toUpperCase()+' BRANŞA ÖZEL','🏊','spec',getExArr('spec'),'#EFF6FF',col,false));
+  main.appendChild(makeSection('SOĞUMA','❄️','cool',getExArr('cool'),'#ECFEFF','#0891B2',true));
+}
+
+render();
+</script>
+</body>
+</html>
